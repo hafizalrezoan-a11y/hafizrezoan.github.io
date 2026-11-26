@@ -34,7 +34,7 @@
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="index.html"><span class="mark" data-mark="dots" aria-hidden="true"></span>Hafiz Al Rezoan</a>
     <div class="nav__actions">
-      <a class="btn btn--primary" id="mail" href="mailto:hafizalrezoan@gmail.com">Email Hafiz</a>
+      <a class="btn btn--primary" href="index.html#contact">Email Hafiz</a>
     </div>
   </div>
 </header>
@@ -52,7 +52,7 @@
 <script type="module">
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const d = await fetch('data.json', { cache: 'no-store' }).then(r => r.json());
-document.getElementById('mail').href = 'mailto:' + d.contact.email;
+
 document.getElementById('n').textContent = d.courses.length;
 const groups = {};
 d.courses.forEach(c => { const k = c.category === 'Other' ? c.org : c.category; (groups[k] ||= []).push(c); });
