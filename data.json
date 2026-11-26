@@ -9,13 +9,16 @@
     "initials": "HR",
     "shortTitle": "GIS Analyst",
     "location": "Dhaka, Bangladesh",
-    "avatarUrl": "images/avatar-1788710845553.jpg"
+    "avatarUrl": "images/avatar-1795701859352.jpg"
   },
   "hero": {
     "statusText": "Open to research collaboration and GIS projects",
     "locationText": "Dhaka, Bangladesh · 23.7°N",
     "headlineLines": [
-      "GIS and remote sensing researcher"
+      "GIS and remote sensing researcher",
+      "",
+      "",
+      ""
     ],
     "portraitName": "Hafiz Al Rezoan",
     "portraitTitle": "GIS Analyst · Geospatial Researcher",
