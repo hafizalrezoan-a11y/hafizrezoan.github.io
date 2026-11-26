@@ -12,21 +12,18 @@
     "avatarUrl": "images/avatar-1788710845553.jpg"
   },
   "hero": {
-    "statusText": "Available for research collaboration",
+    "statusText": "Open to research collaboration and GIS projects",
     "locationText": "Dhaka, Bangladesh · 23.7°N",
     "headlineLines": [
-      "GIS Analyst",
-      "&amp; <em>Remote</em>",
-      "<span class=\"underline\">Sensing</span>",
-      "<em>Researcher.</em>"
+      "GIS and remote sensing researcher"
     ],
     "portraitName": "Hafiz Al Rezoan",
     "portraitTitle": "GIS Analyst · Geospatial Researcher",
     "portraitTag": "Open to collaboration",
-    "lead": "Seven years turning spatial data, satellite imagery, and field samples into <strong>evidence for environmental decisions</strong> across coastal Bangladesh.",
-    "ctaPrimaryLabel": "Get in touch",
-    "ctaPrimaryHref": "#contact",
-    "ctaSecondaryLabel": "View research →",
+    "lead": "Based in Dhaka, I map land cover, surface heat, air pollution and hazard risk from satellite imagery, drone surveys and field samples. Seven years of work, five peer-reviewed papers.",
+    "ctaPrimaryLabel": "Email Hafiz",
+    "ctaPrimaryHref": "mailto:hafizalrezoan@gmail.com",
+    "ctaSecondaryLabel": "Read the papers",
     "ctaSecondaryHref": "#research"
   },
   "marquee": [
@@ -57,7 +54,8 @@
       "I specialise in <strong>multidisciplinary geospatial research</strong>, technical reporting, and comprehensive documentation that helps complex environmental projects actually finish.",
       "My toolkit spans <strong>GIS, remote sensing, UAV surveying, and photogrammetric analysis</strong> — increasingly with Python, R, and deep learning inside ArcGIS Pro.",
       "I'm most useful where geospatial technology meets research method — translating imagery, sensor data, and field samples into evidence that supports real decisions."
-    ]
+    ],
+    "statement": "Seven years of fieldwork and desk work behind the maps: sediment samples from the lower Meghna, landslide surveys in Chattogram, drone flights over Dhaka. I turn imagery and samples into <strong>evidence</strong> that environmental decisions can rest on."
   },
   "education": [
     {
@@ -84,7 +82,7 @@
     "headline": "Impact of air pollution on sustainable development and environmental justice: Insights from industrial cities of Bangladesh",
     "summary": "In densely populated industrial cities, residents experience heightened exposure to air pollutants, raising environmental justice concerns and impeding progress toward Sustainable Development Goals (SDGs). This study examines seasonal air pollution patterns in four major industrial cities of Bangladesh using Sentinel-5P TROPOMI data. The analysis reveals distinct seasonal trends, with pollutant levels lowest during the monsoon and highest in winter and post-monsoon periods, while some pollutants also peak pre-monsoon. Hotspot analysis identifies severe CO pollution in winter across central, northern, and southern Dhaka, while NO2 levels are notably high in Dhaka, Narayanganj, and Gazipur during post-monsoon and winter. Geographically Weighted Regression (GWR) analysis highlights key relationships between pollutants and meteorological variables. O3 shows a strong positive GWR coefficient with precipitation in Gazipur during monsoon (0.79 to 2.15) and a negative coefficient with temperature in Narsingdi during pre-monsoon (–2.23 to − 1.88). NO2 shows a positive coefficient with temperature in Gazipur and Dhaka during monsoon (1.02 to 1.47) and a negative coefficient with precipitation in Narsingdi during pre-monsoon (–1.66 to − 1.38). Other pollutants, including HCHO, SO2, and CO, exhibit varying relationships with humidity, pressure, temperature, wind speed, and precipitation across seasons and locations. Workers and residents near industrial zones face significant health risks, underscoring environmental justice concerns. This study highlights air pollution’s detrimental impact on SDGs 3, 7, and 11, obstructing sustainable development. The findings can inform Bangladesh and other industrialized nations in identifying pollution sources and implementing effective mitigation strategies for healthier, more sustainable urban environments.",
     "ctaLabel": "Read on Springer →",
-    "ctaHref": "10.1007/s00704-026-06555-7",
+    "ctaHref": "https://doi.org/10.1007/s00704-026-06555-7",
     "stats": [
       {
         "num": "5",
@@ -784,11 +782,12 @@
     "subHtml": "Recognised by <strong>Springer Nature</strong> with a Reviewer Certificate for contributions to <em>GeoJournal</em> (2024)."
   },
   "contact": {
-    "heading": "Let's build the <em>next dataset</em> together.",
+    "heading": "Email Hafiz about your project.",
     "email": "hafizalrezoan@gmail.com",
     "phone": "+880 1303 266 100",
     "phoneTel": "+8801303266100",
-    "address": "House 336/4, Kalartek\nKaichabari, Ashulia\nSavar, Dhaka 1349"
+    "address": "House 336/4, Kalartek\nKaichabari, Ashulia\nSavar, Dhaka 1349",
+    "area": "Savar, Dhaka"
   },
   "footer": {
     "left": "© 2026 Hafiz Al Rezoan",
