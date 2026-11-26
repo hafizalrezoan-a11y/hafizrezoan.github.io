@@ -44,6 +44,11 @@
 .paper__meta { color: var(--muted); font-size: var(--t-small); }
 #course-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
 #pub-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hero-paper { display: grid; gap: var(--s-2); margin-top: var(--s-7); padding: var(--s-4) var(--s-5); max-width: 420px; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink); text-decoration: none; }
+.hero-paper__row { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-small); }
+.hero-paper__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.hero-paper__title { font-weight: 500; line-height: 1.4; }
+@media (max-width: 639px) { .hero-paper { display: none; } }
 .contact-block { margin-top: auto; padding-bottom: var(--s-8); }
 .contact__value { font: var(--display-weight) clamp(22px, 1.4vw + 16px, 36px)/1.2 var(--font-display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
 @media (min-width: 1024px) and (max-width: 1279px) { #projects .grid > .tile.span-4 { grid-column: auto / span 4; } }
@@ -103,13 +108,13 @@
         <h1 id="hero-h">GIS and remote sensing researcher</h1>
         <p class="hero__lead" id="hero-lead">Based in Dhaka, I map land cover, surface heat, air pollution and hazard risk from satellite imagery, drone surveys and field samples. Seven years of work, five peer-reviewed papers.</p>
         <div class="btn-row"><a class="btn btn--primary" data-main-action id="hero-cta1" href="#contact">Email Hafiz<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" id="hero-cta2" href="#research">Read the papers</a></div>
+        <a class="hero-paper" href="#featured">
+          <span class="hero-paper__row"><span class="hero-paper__dot" aria-hidden="true"></span><span id="float-year">2026</span><span class="muted" id="float-journal">Theoretical and Applied Climatology</span></span>
+          <span class="hero-paper__title" id="float-title">Air pollution and environmental justice in industrial cities of Bangladesh</span>
+        </a>
       </div>
       <div class="hero__media span-6 start-7">
         <img id="hero-img" src="images/avatar-1788710845553.jpg" alt="Hafiz Al Rezoan in a navy suit, arms folded, outdoors" width="450" height="600" fetchpriority="high">
-        <div class="ly-float">
-          <div class="ly-float__row"><span class="ly-live" id="float-year">2026</span><span id="float-journal">Theoretical and Applied Climatology</span></div>
-          <div class="ly-float__title" id="float-title">Air pollution and environmental justice in industrial cities of Bangladesh</div>
-        </div>
       </div>
     </div></div>
   </section>
