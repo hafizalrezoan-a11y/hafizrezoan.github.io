@@ -1,354 +1,1359 @@
-<!doctype html>
-<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hafiz Al Rezoan: GIS and remote sensing researcher in Dhaka</title>
-<meta name="description" content="Hafiz Al Rezoan maps land cover, heat, air pollution and hazard risk in Bangladesh from satellite imagery, drone surveys and field samples.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Hafiz Al Rezoan: GIS and remote sensing researcher in Dhaka">
-<meta property="og:description" content="Seven years of GIS and remote sensing work and five peer-reviewed papers on environmental change in Bangladesh.">
-<meta property="og:image" content="share.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hafiz Al Rezoan — GIS & Remote Sensing Researcher</title>
+<meta name="description" content="Hafiz Al Rezoan maps land cover, surface heat, air pollution and hazard risk from satellite imagery, drone surveys and field samples. Seven years of work, five peer-reviewed papers. Dhaka, Bangladesh." />
+<meta name="theme-color" content="#0a0a0a" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#dfdedb">
-<link rel="canonical" href="https://hafizrezoan.online/">
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
-  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
-  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
-  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
-  --font-display: "Outfit", system-ui, sans-serif;
-  --font-text: "Outfit", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
+/* ===========================================================================
+   Hafiz Al Rezoan — portfolio
+   Layout, motion and component language follow the Lumora studio spec.
+   Content is his own and renders from data.json.
+   =========================================================================== */
+
+/* --- reset / base --------------------------------------------------------- */
+*{ box-sizing:border-box; margin:0; padding:0 }
+html{ font-size:16px; -webkit-font-smoothing:antialiased }
+body{ background:#ffffff; color:#111111; font-family:'Onest',sans-serif; overflow-x:hidden }
+a{ color:inherit; text-decoration:none }
+button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer }
+ul{ list-style:none }
+img{ display:block }
+.sr-only{ position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0 }
+:focus-visible{ outline:2px solid #b15f2c; outline-offset:2px }
+
+/* --- adaptive rem grid (design base 16px / 1920) -------------------------- */
+@media (max-width:1920px){ html{ font-size:0.833333vw } }
+@media (max-width:1440px){ html{ font-size:1.111111vw } }
+@media (max-width:1024px){ html{ font-size:1.5625vw } }
+@media (max-width:640px){  html{ font-size:4.444444vw } }
+
+/* --- tokens --------------------------------------------------------------- */
+:root{
+  --background:#ffffff; --foreground:#111111;
+  --ink:#0a0a0a;
+  --muted:#8d8d8d; --subtle:#b6b6b6;
+  --line:#e6e5e2;
+  --surface:#f1f0ee; --surface-2:#e3e2df;
+  --accent:#b15f2c; --accent-from:#cf8047; --accent-to:#97501f;
+  --hero-from:#ecebe9; --hero-to:#c9c9c9;
+  --radius-pill:9999px; --radius-card:2rem; --radius-card-sm:1.25rem; --radius-control:0.875rem;
+  --text-watermark:13rem;
+  --container-shell:88rem;
 }
-/* page CSS, inside visuals only */
-.hero__media img { object-position: 50% 30%; }
-#projects .tile__media { background: #fff; }
-#projects .tile__media > img { object-fit: contain; }
-.org { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-4); align-items: start; }
-.org__logo { width: 56px; height: 56px; border-radius: var(--r-sm); background: #fff; object-fit: contain; }
-.paper__meta { color: var(--muted); font-size: var(--t-small); }
-#course-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
-#pub-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.hero-paper { display: grid; gap: var(--s-2); margin-top: var(--s-7); padding: var(--s-4) var(--s-5); max-width: 420px; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink); text-decoration: none; }
-.hero-paper__row { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-small); }
-.hero-paper__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
-.hero-paper__title { font-weight: 500; line-height: 1.4; }
-@media (max-width: 639px) { .hero-paper { display: none; } }
-.contact-block { margin-top: auto; padding-bottom: var(--s-8); }
-.contact__value { font: var(--display-weight) clamp(22px, 1.4vw + 16px, 36px)/1.2 var(--font-display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
-@media (min-width: 1024px) and (max-width: 1279px) { #projects .grid > .tile.span-4 { grid-column: auto / span 4; } }
-@media (min-width: 1024px) and (max-width: 1279px) { #projects .tile__media { --tile-ratio: 16 / 9; } .paper__summary { display: none; } }
-@media (max-width: 1023px) {
-  #projects .grid > .tile { grid-column: 1 / -1; grid-template-columns: 160px minmax(0, 1fr); column-gap: var(--s-5); }
-  #projects .tile > :not(.tile__media) { grid-column: 2; }
-  #projects .tile__media { grid-column: 1; grid-row: 1 / span 3; }
+
+/* 13rem of watermark is ~800px of type on a phone — scale it so it stays a
+   texture behind the content rather than a slab across it. */
+@media (max-width:640px){ :root{ --text-watermark:4.5rem } }
+
+.shell{ max-width:var(--container-shell); margin-inline:auto }
+
+/* --- skip link ------------------------------------------------------------ */
+.skip{ position:absolute; left:-9999px; top:0 }
+.skip:focus{ position:fixed; left:1rem; top:1rem; z-index:60; border-radius:.875rem;
+  background:#0a0a0a; padding:.5rem 1rem; font-size:.875rem; color:#fff }
+
+/* --- icons ---------------------------------------------------------------- */
+.ic{ width:1em; height:1em; display:block; flex:none }
+
+/* --- pill button ---------------------------------------------------------- */
+.pill{ display:inline-block }
+.pill__s{ display:inline-block; will-change:transform }
+.pill__i{ display:inline-flex; align-items:center; gap:.75rem; border-radius:9999px;
+  font-size:.875rem; font-weight:500; padding:.875rem 1.75rem; white-space:nowrap }
+.pill--arrow .pill__i{ padding:.375rem .375rem .375rem 1.5rem }
+.pill--dark .pill__i{ background:#0a0a0a; color:#fff }
+.pill--light .pill__i{ background:#f1f0ee; color:#111 }
+.pill--outline .pill__i{ border:1px solid #e6e5e2; background:transparent; color:#111 }
+.pill__b{ width:2.25rem; height:2.25rem; display:grid; place-items:center; border-radius:9999px;
+  font-size:1rem; flex:none }
+.pill--dark .pill__b{ background:#fff; color:#0a0a0a }
+.pill--light .pill__b, .pill--outline .pill__b{ background:#0a0a0a; color:#fff }
+.pill__b .ic{ will-change:transform }
+
+/* --- eyebrow / tag / animated link ---------------------------------------- */
+.eyebrow{ display:inline-flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:500;
+  color:rgba(17,17,17,.7) }
+.eyebrow::before{ content:''; width:.375rem; height:.375rem; border-radius:9999px;
+  background:rgba(17,17,17,.5); flex:none }
+.eyebrow--light{ color:rgba(255,255,255,.7) }
+.eyebrow--light::before{ background:rgba(255,255,255,.6) }
+.eyebrow--ring{ border:1px solid #e6e5e2; border-radius:9999px; padding:.375rem 1rem }
+
+.tag{ display:inline-flex; border:1px solid rgba(255,255,255,.25); color:#fff;
+  border-radius:9999px; padding:.5rem 1rem; font-size:.875rem }
+
+.alink{ display:inline-flex }
+.alink__s{ display:inline-block; opacity:.65; will-change:transform }
+
+/* --- loader --------------------------------------------------------------- */
+.loader{ position:fixed; inset:0; z-index:120; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:2rem; background:#0a0a0a; color:#fff;
+  border-radius:0 0 2rem 2rem; transform:translateY(0%) }
+.loader--out{ transform:translateY(-100%); transition:transform .7s cubic-bezier(.22,1,.36,1) }
+.loader__c{ display:flex; flex-direction:column; align-items:center; gap:1.25rem; text-align:center }
+.loader--out .loader__c{ opacity:0; transform:translateY(-12px); transition:opacity .55s ease, transform .55s ease }
+.loader__brand{ display:flex; align-items:center; gap:.5rem; font-weight:600; font-size:1.5rem }
+.loader__brand .ic{ font-size:1.875rem; color:#cf8047 }
+.loader__tag{ max-width:24ch; font-size:.875rem; color:rgba(255,255,255,.55) }
+.loader__p{ display:flex; flex-direction:column; gap:.75rem; width:min(22rem,72vw) }
+.loader__track{ height:1px; background:rgba(255,255,255,.15) }
+.loader__fill{ height:100%; background:#cf8047; width:0%; transition:width .1s ease-out }
+.loader__row{ display:flex; justify-content:space-between; font-size:.75rem; font-weight:500;
+  text-transform:uppercase; letter-spacing:.05em; color:rgba(255,255,255,.45) }
+.loader__n{ font-variant-numeric:tabular-nums; color:rgba(255,255,255,.8) }
+@media (min-width:640px){ .loader__brand{ font-size:1.875rem } }
+
+/* --- header --------------------------------------------------------------- */
+.hdr{ position:absolute; inset-inline:0; top:0; z-index:50; opacity:0; transform:translateY(-14px) }
+.hdr.is-in{ opacity:1; transform:none; transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1) }
+.hdr__in{ display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1.25rem }
+.brand{ display:flex; align-items:center; gap:.5rem; font-size:1.125rem; font-weight:600;
+  letter-spacing:-.01em; white-space:nowrap }
+.brand .ic{ font-size:1.25rem; color:#b15f2c }
+.hdr__nav{ display:none }
+.hdr__nav ul{ display:flex; gap:2rem; font-size:.875rem; font-weight:500 }
+.hdr__nav .lift{ display:inline-flex; align-items:center; gap:.25rem; opacity:.8; will-change:transform }
+.hdr__nav [aria-current="page"] .lift{ opacity:1 }
+.caret{ font-size:.75rem; opacity:.6 }
+.hdr__r{ display:flex; align-items:center; gap:.75rem }
+.clock{ display:none; align-items:center; gap:.75rem; border:1px solid rgba(230,229,226,.8);
+  background:rgba(255,255,255,.4); backdrop-filter:blur(4px); border-radius:.875rem;
+  padding:.5rem .75rem; font-size:.75rem; color:rgba(17,17,17,.7) }
+.clock__l{ color:rgba(17,17,17,.45) }
+.clock__t{ min-width:3.5rem; font-variant-numeric:tabular-nums; font-weight:500; color:#111 }
+.clock__s{ color:rgba(17,17,17,.3) }
+.clock__d{ font-weight:500 }
+.menu-btn{ border:1px solid rgba(230,229,226,.8); background:rgba(255,255,255,.4);
+  backdrop-filter:blur(4px); border-radius:.875rem }
+.menu-btn:hover{ background:rgba(255,255,255,.7) }
+.menu-btn__s{ display:flex; align-items:center; gap:.5rem; padding:.5rem 1rem; font-size:.75rem;
+  font-weight:500; text-transform:uppercase; letter-spacing:.05em; will-change:transform }
+.menu-btn__s .ic{ font-size:.875rem }
+.menu-btn__t{ display:none }
+@media (min-width:640px){ .hdr__in{ padding:1.5rem 2rem } .menu-btn__t{ display:inline } }
+@media (min-width:768px){ .clock{ display:flex } }
+@media (min-width:1024px){ .hdr__nav{ display:flex } }
+
+/* --- hero ----------------------------------------------------------------- */
+.hero{ position:relative; isolation:isolate; overflow:hidden; border-radius:0 0 2rem 2rem;
+  background:#c9c9c9 }
+.liquid{ position:absolute; inset:0; z-index:0; overflow:hidden }
+/* Anchored near the top: the hero is wider than the portrait is tall, so a
+   centre crop cuts the head off. The crop eats the torso instead. */
+.liquid img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  object-position:50% 8% }
+.liquid canvas{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+
+/* Placeholder ground, used until images/hero-base.jpg + hero-reveal.jpg exist:
+   a calm graticule-and-contour field rather than a project figure pressed into
+   service as a backdrop. Drop the two files in and the liquid reveal takes over. */
+.liquid--ph{ background:
+  radial-gradient(120% 90% at 20% 12%, #efeeea 0%, rgba(239,238,234,0) 56%),
+  radial-gradient(100% 80% at 86% 82%, #cdd0cb 0%, rgba(205,208,203,0) 60%),
+  linear-gradient(160deg, #e6e5e1 0%, #c9c9c9 100%) }
+.liquid--ph::before{ content:''; position:absolute; inset:0;
+  background-image:linear-gradient(rgba(17,17,17,.055) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(17,17,17,.055) 1px, transparent 1px);
+  background-size:6rem 6rem }
+.liquid--ph::after{ content:''; position:absolute; inset:-12%;
+  background:repeating-radial-gradient(ellipse 52% 40% at 30% 48%,
+    rgba(17,17,17,.055) 0 1px, transparent 1px 3.1rem) }
+/* The portrait lives in its own column now, so the ground stays clear and the
+   veil only has to soften the graticule behind the type. */
+.hero__veil{ position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(to bottom, rgba(255,255,255,.42), rgba(255,255,255,0) 26%,
+             rgba(255,255,255,0) 70%, rgba(255,255,255,.5)) }
+.hero__wm{ pointer-events:none; position:absolute; inset-inline:0; bottom:7rem; z-index:1;
+  text-align:center; user-select:none; font-weight:700; line-height:1; font-size:var(--text-watermark);
+  color:rgba(17,17,17,.09); opacity:0; transform:translateY(20px) }
+.hero__wm.is-in{ opacity:1; transform:none; transition:opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1) }
+.hero__grid{ position:relative; z-index:20; display:flex; flex-direction:column; gap:2rem;
+  padding:7rem 1.25rem 5rem }
+.hero__l{ display:flex; flex-direction:column; gap:1.75rem }
+.hero__r{ display:flex; flex-direction:column; align-items:flex-start; gap:2rem }
+
+/* Portrait in its own column — framed, never behind the type. */
+.hero__media{ display:flex; justify-content:center }
+.portrait{ position:relative; width:100%; max-width:22rem; aspect-ratio:4/5; overflow:hidden;
+  border-radius:2rem; background:var(--surface-2);
+  box-shadow:0 24px 60px rgba(17,17,17,.18), 0 0 0 1px rgba(255,255,255,.6) }
+.portrait img{ width:100%; height:100%; object-fit:cover; object-position:50% 14% }
+.portrait figcaption{ position:absolute; inset-inline:.75rem; bottom:.75rem;
+  display:flex; align-items:center; gap:.5rem; border-radius:1.25rem; padding:.6rem .9rem;
+  background:rgba(255,255,255,.72); backdrop-filter:blur(10px);
+  box-shadow:0 0 0 1px rgba(255,255,255,.6); font-size:.78rem; color:rgba(17,17,17,.75) }
+.portrait figcaption .dot{ width:.45rem; height:.45rem; border-radius:50%; background:#b15f2c; flex:none }
+.hero h1{ max-width:18ch; font-size:2.25rem; font-weight:600; line-height:.98; letter-spacing:-.02em }
+.rating{ display:flex; align-items:center; gap:.75rem }
+.rating__s{ display:inline-flex; gap:.125rem; color:#b15f2c; font-size:1rem }
+.rating__t{ font-size:.875rem; font-weight:500; color:rgba(17,17,17,.7) }
+.hero__cta{ display:flex; flex-wrap:wrap; gap:.75rem }
+
+
+/* Glass panel so the affiliations read over a photographic hero. */
+.partners{ width:100%; max-width:24rem; border-radius:1.25rem; padding:1rem 1.125rem;
+  background:rgba(255,255,255,.55); backdrop-filter:blur(10px);
+  box-shadow:0 0 0 1px rgba(230,229,226,.7) }
+.hero.ph .partners{ background:none; backdrop-filter:none; box-shadow:none; padding:0 }
+.partners__l{ margin-bottom:.75rem; font-size:.75rem; font-weight:500; color:rgba(17,17,17,.45) }
+/* Two columns, not Lumora's four — these are institution names, not one-word brands. */
+.partners__g{ display:grid; grid-template-columns:repeat(2,1fr); column-gap:1rem; row-gap:.75rem }
+.partners__i{ display:flex; align-items:flex-start; gap:.375rem; font-size:.75rem; line-height:1.3;
+  color:rgba(17,17,17,.7); opacity:.7; will-change:transform }
+.partners__i .ic{ font-size:.875rem; color:rgba(17,17,17,.4); margin-top:.1em }
+.hero__bar{ display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+  border-top:1px solid rgba(17,17,17,.1); padding:1.25rem; font-size:.75rem; font-weight:500;
+  text-transform:uppercase; letter-spacing:.025em; color:rgba(17,17,17,.6); position:relative; z-index:20 }
+.hero__bar .mid{ display:none }
+.hero__bar .end{ display:inline-flex; gap:.5rem }
+@media (min-width:640px){
+  .hero__grid{ padding-inline:2rem } .hero__bar{ padding-inline:2rem }
+  .hero h1{ font-size:3rem } .hero__bar .mid{ display:inline }
 }
-@media (max-width: 639px) {
-  #projects .grid > .tile { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--s-4); }
-  #projects .tile > p:not(.tile__facts), .paper__summary, .paper__authors, #pub-stats { display: none; }
+@media (min-width:768px){ .hero h1{ font-size:3.75rem } }
+@media (min-width:1024px){
+  .hero__grid{ display:grid; min-height:100lvh; grid-template-columns:repeat(12,1fr);
+    gap:2.5rem; padding:9rem 2rem 7rem; align-content:center }
+  /* Copy sits in the right-hand columns so it falls on the blurred background
+     of the portrait rather than across his face. */
+  /* Photo left, copy right — the two never overlap. */
+  .hero__media{ grid-column:1 / 6; grid-row:1 / span 2; align-items:center; justify-content:flex-start }
+  .portrait{ max-width:26rem }
+  .hero__l{ grid-column:7 / -1; grid-row:1; align-self:end }
+  .hero__r{ grid-column:7 / -1; grid-row:2; align-self:start; align-items:flex-start }
+  .partners{ width:100%; max-width:26rem }
+  .partners__l{ text-align:left }
+  /* extra wash under the copy, which now means the right side */
+  .hero__veil::after{ background:linear-gradient(to left,
+      rgba(255,255,255,.66) 0%, rgba(255,255,255,.42) 34%, rgba(255,255,255,.1) 58%,
+      rgba(255,255,255,0) 72%) }
 }
+
+/* --- about ---------------------------------------------------------------- */
+.about{ background:#fff }
+.about__in{ display:grid; grid-template-columns:1fr; align-items:center; gap:3rem; padding:5rem 1.25rem }
+.about__l{ position:relative; min-height:14rem; display:flex; flex-direction:column; justify-content:space-between; gap:3rem }
+.about__globe{ position:absolute; left:-1rem; top:50%; transform:translateY(-50%); font-size:12rem;
+  color:rgba(17,17,17,.1); pointer-events:none }
+.about__note{ position:relative; display:flex; align-items:center; gap:.75rem; font-size:.875rem;
+  color:rgba(17,17,17,.7) }
+.about__note .ic{ font-size:1.5rem; color:#111; flex:none }
+.about__note span{ max-width:14rem }
+.about__r{ display:flex; flex-direction:column; gap:2.5rem }
+.about h2{ font-size:1.5rem; font-weight:500; line-height:1.35; letter-spacing:-.01em }
+.about h2 .q{ color:#8d8d8d }
+.about h2 strong{ font-weight:600; color:#b15f2c }
+.about__f{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+  gap:1.5rem; border-top:1px solid #e6e5e2; padding-top:1.5rem }
+.about__fl{ font-size:.875rem; color:rgba(17,17,17,.45) }
+.chips{ display:flex; gap:.5rem; margin-top:.75rem }
+.chip{ width:2.25rem; height:2.25rem; display:grid; place-items:center; border-radius:9999px;
+  font-size:.875rem; background:#f1f0ee; color:rgba(17,17,17,.7) }
+.chip--a{ background:#b15f2c; color:#fff }
+.chip .ic{ will-change:transform }
+@media (min-width:640px){
+  .about__in{ padding-inline:2rem } .about__globe{ font-size:16rem } .about h2{ font-size:1.875rem }
+}
+@media (min-width:1024px){
+  .about__in{ grid-template-columns:1fr 1fr; padding-block:7rem }
+  .about__l{ min-height:20rem } .about__globe{ left:-1.5rem; font-size:20rem }
+}
+
+/* --- band ----------------------------------------------------------------- */
+.band{ background:#fff }
+.band ul{ display:flex; flex-direction:column; gap:.75rem; padding:2.5rem 1.25rem }
+.band li{ flex:1 }
+.band__t{ display:grid; place-items:center; height:6rem; border-radius:9999px; font-size:1.875rem;
+  font-weight:500; will-change:transform }
+.band__t--light{ background:#f1f0ee; color:#111 }
+.band__t--accent{ background:linear-gradient(to bottom right,#cf8047,#97501f); color:#fff }
+.band__t--dark{ background:#0a0a0a; color:#fff }
+.band__t--ghost{ background:rgba(241,240,238,.6); color:rgba(17,17,17,.35) }
+.band__t .ic{ font-size:2.25rem }
+@media (min-width:640px){
+  .band ul{ flex-direction:row; gap:1rem; padding-inline:2rem }
+  .band__t{ height:10rem; font-size:2.25rem } .band__t .ic{ font-size:3rem }
+}
+
+/* --- portfolio ------------------------------------------------------------ */
+.works{ background:#fff }
+.works__in{ padding:2.5rem 1.25rem 5rem }
+.works__h{ display:flex; flex-direction:column; align-items:center; gap:1.25rem; margin-bottom:3rem;
+  text-align:center }
+.works__h h2{ font-size:2.25rem; font-weight:600; letter-spacing:-.02em }
+.works__g{ display:grid; grid-template-columns:1fr; gap:1.5rem }
+.work{ position:relative; min-height:22rem; overflow:hidden; border-radius:2rem; background:#0a0a0a;
+  padding:1.5rem; color:#fff; box-shadow:0 0 0 1px rgba(255,255,255,.05);
+  display:flex; flex-direction:column; will-change:transform }
+.work__meta{ position:relative; z-index:2; display:flex; align-items:flex-start;
+  justify-content:space-between; gap:1rem; font-size:.75rem; text-transform:uppercase;
+  letter-spacing:.025em; color:rgba(255,255,255,.45) }
+.work__badge{ width:2.75rem; height:2.75rem; display:grid; place-items:center; border-radius:9999px;
+  background:rgba(255,255,255,.1); color:#fff; box-shadow:0 0 0 1px rgba(255,255,255,.15);
+  flex:none; will-change:transform }
+/* Logo watermark only stands in where a project has no map of its own. */
+.work__wm{ position:absolute; inset:0; display:grid; place-items:center; pointer-events:none }
+.work__wm .ic{ font-size:4.5rem; color:rgba(255,255,255,.9) }
+.work--img .work__wm{ display:none }
+.work__img{ position:absolute; inset:0; opacity:.5; object-fit:cover; width:100%; height:100% }
+/* Scrim so the title block always reads over the map behind it. */
+.work--img::after{ content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to top, rgba(10,10,10,.96) 26%, rgba(10,10,10,.72) 52%, rgba(10,10,10,.42) 100%) }
+.work__b{ position:relative; z-index:2; margin-top:auto; padding-top:3rem }
+.work__b h3{ font-size:1.5rem; font-weight:500; letter-spacing:-.01em }
+.work__b p{ margin-top:.5rem; max-width:28rem; font-size:.875rem; color:rgba(255,255,255,.55) }
+.work__tags{ margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:.5rem }
+@media (min-width:640px){
+  .works__in{ padding-inline:2rem } .works__h h2{ font-size:3rem }
+  .work{ min-height:26rem; padding:2rem }
+  .work__b h3{ font-size:1.875rem }
+}
+@media (min-width:768px){ .works__g{ grid-template-columns:1fr 1fr } }
+@media (min-width:1024px){ .works__in{ padding-bottom:7rem } }
+
+/* --- research ------------------------------------------------------------- */
+.res{ background:#f1f0ee }
+.res__in{ padding:5rem 1.25rem }
+.res h2{ margin:1.25rem 0 3rem; max-width:20ch; font-size:2.25rem; font-weight:600; letter-spacing:-.02em }
+.feat{ border-radius:2rem; background:#fff; padding:1.75rem; box-shadow:0 0 0 1px #e6e5e2;
+  margin-bottom:3rem }
+.feat__l{ font-size:.75rem; font-weight:500; text-transform:uppercase; letter-spacing:.05em;
+  color:#b15f2c; margin-bottom:1rem }
+.feat h3{ font-size:1.5rem; font-weight:500; line-height:1.3; letter-spacing:-.01em }
+.feat p{ margin-top:1rem; font-size:.875rem; color:rgba(17,17,17,.6); line-height:1.6 }
+.feat__cta{ margin-top:1.5rem }
+.feat__s{ display:flex; flex-wrap:wrap; gap:2.5rem; margin-top:2rem; padding-top:1.5rem;
+  border-top:1px solid #e6e5e2 }
+.feat__s .n{ font-size:1.875rem; font-weight:600; letter-spacing:-.02em }
+.feat__s .l{ font-size:.75rem; color:rgba(17,17,17,.5); margin-top:.25rem }
+.pub{ border-top:1px solid #e6e5e2 }
+.pub:first-child{ border-top:0 }
+.pub__r{ display:flex; align-items:flex-start; gap:1rem; border-radius:1.25rem; padding:1.5rem;
+  will-change:transform }
+.pub__y{ width:2.75rem; flex:none; font-size:.875rem; font-weight:500; color:rgba(17,17,17,.4);
+  padding-top:.125rem }
+.pub__m{ flex:1; min-width:0; display:block }
+.pub__t{ display:block; font-size:1.125rem; font-weight:500; line-height:1.35; letter-spacing:-.01em }
+.pub__a{ display:block; margin-top:.5rem; font-size:.8125rem; color:rgba(17,17,17,.55); line-height:1.5 }
+.pub__a strong{ color:#b15f2c; font-weight:600 }
+.pub__j{ display:block; margin-top:.25rem; font-size:.8125rem; color:rgba(17,17,17,.45); font-style:italic }
+.pub__b{ width:2.5rem; height:2.5rem; display:grid; place-items:center; border-radius:9999px;
+  background:#0a0a0a; color:#fff; flex:none; will-change:transform }
+/* Horizontal padding matches .pub__r so this text lines up with the publication
+   rows above it instead of hanging 1.5rem further left. */
+.scholar{ margin-top:2.5rem; border-top:1px solid #e6e5e2; padding:1.5rem 1.5rem 0 }
+.scholar > div{ width:100% }
+.scholar__t{ font-size:.75rem; font-weight:500; text-transform:uppercase; letter-spacing:.05em;
+  color:rgba(17,17,17,.45); margin-bottom:.75rem }
+.scholar p{ font-size:.875rem; color:rgba(17,17,17,.6) }
+.scholar p + p{ margin-top:.375rem }
+.scholar strong{ color:#111; font-weight:600 }
+@media (min-width:640px){
+  .res__in{ padding-inline:2rem } .res h2{ margin-bottom:3.5rem; font-size:3rem }
+  .feat{ padding:2.5rem } .feat h3{ font-size:1.875rem }
+  .pub__r{ gap:1.5rem } .pub__t{ font-size:1.25rem }
+}
+@media (min-width:1024px){ .res__in{ padding-block:7rem } }
+
+/* --- services ------------------------------------------------------------- */
+.svc{ background:#fff }
+.svc__in{ padding:5rem 1.25rem }
+.svc h2{ margin:1.25rem 0 3rem; max-width:16ch; font-size:2.25rem; font-weight:600; letter-spacing:-.02em }
+.srow{ border-top:1px solid #e6e5e2 }
+.srow:first-child{ border-top:0 }
+.srow__r{ display:flex; align-items:center; gap:1rem; border-radius:1.25rem; padding:1.5rem;
+  will-change:transform }
+.srow__n{ width:1.75rem; flex:none; font-size:.875rem; font-weight:500; color:rgba(17,17,17,.4) }
+.srow__t{ flex:1; font-size:1.5rem; font-weight:500; letter-spacing:-.01em; min-width:0 }
+.srow__d{ display:none; max-width:20rem; font-size:.875rem; color:rgba(17,17,17,.55) }
+.srow__b{ width:2.5rem; height:2.5rem; display:grid; place-items:center; border-radius:9999px;
+  background:#0a0a0a; color:#fff; flex:none; will-change:transform }
+@media (min-width:640px){
+  .svc__in{ padding-inline:2rem } .svc h2{ margin-bottom:3.5rem; font-size:3rem }
+  .srow__r{ gap:1.5rem; padding-block:2rem } .srow__n{ width:2.5rem } .srow__t{ font-size:1.875rem }
+  .srow__b{ width:3rem; height:3rem }
+}
+@media (min-width:768px){ .srow__t{ font-size:2.25rem } }
+@media (min-width:1024px){ .svc__in{ padding-block:7rem } .srow__d{ display:block } }
+
+/* --- stats ---------------------------------------------------------------- */
+.stats{ background:#fff }
+.stats__in{ padding:0 1.25rem 5rem }
+.stats__p{ border-radius:2rem; background:#0a0a0a; padding:3rem 1.5rem; color:#fff }
+.stats__p h2{ margin-top:1rem; max-width:20ch; font-size:1.875rem; font-weight:500; letter-spacing:-.01em }
+.stats__g{ margin-top:3.5rem; display:grid; grid-template-columns:repeat(2,1fr); column-gap:2rem; row-gap:3rem }
+.stat__n{ font-size:3rem; font-weight:600; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+.stat__l{ margin-top:.75rem; font-size:.875rem; color:rgba(255,255,255,.55) }
+@media (min-width:640px){
+  .stats__in{ padding-inline:2rem } .stats__p{ padding:4rem 2rem } .stat__n{ font-size:3.75rem }
+}
+@media (min-width:768px){ .stats__p{ padding-inline:4rem; } .stats__p h2{ font-size:2.25rem } .stat__n{ font-size:4.5rem } }
+@media (min-width:1024px){ .stats__in{ padding-bottom:7rem } .stats__g{ grid-template-columns:repeat(4,1fr) } }
+
+/* --- footer --------------------------------------------------------------- */
+.ft{ position:relative; overflow:hidden; border-radius:2rem 2rem 0 0; background:#0a0a0a; color:#fff }
+.ft__in{ position:relative; z-index:10; padding:5rem 1.25rem 2.5rem }
+.ft__cta{ display:flex; flex-direction:column; gap:2rem; border-bottom:1px solid rgba(255,255,255,.1);
+  padding-bottom:4rem }
+.ft__cta h2{ max-width:16ch; font-size:2.25rem; font-weight:600; letter-spacing:-.02em }
+.ft__cols{ display:grid; grid-template-columns:1fr; gap:3rem; padding-block:4rem }
+.ft__brand .b{ display:flex; align-items:center; gap:.5rem; font-size:1.125rem; font-weight:600 }
+.ft__brand .b .ic{ font-size:1.25rem; color:#cf8047 }
+.ft__brand p{ margin-top:.75rem; max-width:20rem; font-size:.875rem; color:rgba(255,255,255,.55) }
+.ft__col h3{ font-size:.75rem; text-transform:uppercase; letter-spacing:.025em; color:rgba(255,255,255,.4);
+  font-weight:500 }
+.ft__col ul{ margin-top:1rem; display:flex; flex-direction:column; gap:.75rem; font-size:.875rem }
+.ft__legal{ display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  gap:1rem; border-top:1px solid rgba(255,255,255,.1); padding-top:2rem; font-size:.75rem;
+  color:rgba(255,255,255,.45) }
+.ft__wm{ position:absolute; inset-inline:0; bottom:-1.5rem; z-index:0; text-align:center;
+  pointer-events:none; user-select:none; font-weight:700; line-height:1; font-size:var(--text-watermark);
+  color:rgba(255,255,255,.05) }
+@media (min-width:640px){
+  .ft__in{ padding-inline:2rem } .ft__cta h2{ font-size:3rem }
+  .ft__legal{ flex-direction:row }
+}
+@media (min-width:768px){ .ft__cta h2{ font-size:3.75rem } .ft__cols{ grid-template-columns:1fr 1fr } }
+@media (min-width:1024px){
+  .ft__in{ padding-top:6rem }
+  .ft__cta{ flex-direction:row; align-items:flex-end; justify-content:space-between }
+  .ft__cols{ grid-template-columns:repeat(4,1fr) }
+}
+
+/* --- nav overlay ---------------------------------------------------------- */
+.nav-ov{ position:fixed; inset:0; z-index:115; display:flex; flex-direction:column;
+  background:#0a0a0a; color:#fff; opacity:0; transition:opacity .45s cubic-bezier(.22,1,.36,1) }
+.nav-ov.is-open{ opacity:1 }
+/* .shell sets margin-inline:auto, which cancels stretch on a flex child — these
+   bars must still span the overlay. */
+.nav-ov > .shell{ width:100% }
+.nav-ov__t{ display:flex; align-items:center; justify-content:space-between; padding:1.25rem }
+.nav-ov__t .brand .ic{ color:#cf8047 }
+.nav-ov__x{ display:inline-flex; align-items:center; gap:.5rem; border:1px solid rgba(255,255,255,.15);
+  border-radius:.875rem; padding:.5rem 1rem; font-size:.75rem; font-weight:500; text-transform:uppercase;
+  letter-spacing:.05em; color:rgba(255,255,255,.7) }
+.nav-ov__x:hover{ border-color:rgba(255,255,255,.4); color:#fff }
+.nav-ov__x .ic{ font-size:.875rem }
+.nav-ov__m{ flex:1; display:flex; flex-direction:column; justify-content:center }
+.nav-ov__m ul{ display:flex; flex-direction:column; gap:.25rem }
+.nav-ov__i{ width:100%; display:flex; align-items:baseline; gap:1rem; padding-block:.5rem;
+  text-align:left; font-size:2.25rem; font-weight:600; letter-spacing:-.02em;
+  transform:translateY(1rem); opacity:0; transition:all .5s ease-out }
+.nav-ov.is-open .nav-ov__i{ transform:none; opacity:1 }
+.nav-ov__i .n{ font-size:1rem; font-weight:400; color:rgba(255,255,255,.3); transition:color .3s }
+.nav-ov__i .t{ color:rgba(255,255,255,.7); transition:color .3s }
+.nav-ov__i:hover .n{ color:#cf8047 }
+.nav-ov__i:hover .t{ color:#fff }
+.nav-ov__b{ display:flex; flex-direction:column; gap:.75rem; border-top:1px solid rgba(255,255,255,.1);
+  padding:1.5rem 1.25rem; font-size:.75rem; text-transform:uppercase; letter-spacing:.025em;
+  color:rgba(255,255,255,.45) }
+.nav-ov__b button{ color:rgba(255,255,255,.7) }
+.nav-ov__b button:hover{ text-decoration:underline; color:#fff }
+@media (min-width:640px){
+  .nav-ov__t{ padding:1.5rem 2rem } .nav-ov__i{ font-size:3.75rem }
+  .nav-ov__b{ flex-direction:row; justify-content:space-between; padding-inline:2rem }
+}
+
+/* --- modal ---------------------------------------------------------------- */
+.modal{ position:fixed; inset:0; z-index:110; display:flex; align-items:flex-end; justify-content:center;
+  padding:1rem; background:rgba(17,17,17,.3); backdrop-filter:blur(16px); opacity:0;
+  transition:opacity .4s cubic-bezier(.22,1,.36,1) }
+.modal.is-open{ opacity:1 }
+.modal__p{ position:relative; width:100%; max-width:32rem; overflow:hidden; border-radius:2rem;
+  background:#fff; padding:1.5rem; box-shadow:0 25px 50px -12px rgba(17,17,17,.25), 0 0 0 1px #e6e5e2;
+  transform:translateY(28px); transition:transform .45s cubic-bezier(.22,1,.36,1) }
+.modal.is-open .modal__p{ transform:none }
+.modal__x{ position:absolute; right:1rem; top:1rem; width:2.25rem; height:2.25rem; display:grid;
+  place-items:center; border-radius:9999px; background:#f1f0ee; color:rgba(17,17,17,.6); z-index:2 }
+.modal__x:hover{ background:#e3e2df; color:#111 }
+.modal__h{ margin-bottom:1.5rem; display:flex; flex-direction:column; gap:.375rem }
+.modal__k{ display:inline-flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:500;
+  color:rgba(17,17,17,.6) }
+.modal__k::before{ content:''; width:.375rem; height:.375rem; border-radius:9999px; background:#b15f2c }
+.modal__h h2{ font-size:1.5rem; font-weight:600; letter-spacing:-.01em }
+.modal form{ display:flex; flex-direction:column; gap:1rem }
+.fld{ display:flex; flex-direction:column; gap:.375rem }
+.fld span{ font-size:.75rem; font-weight:500; text-transform:uppercase; letter-spacing:.025em;
+  color:rgba(17,17,17,.5) }
+.fld input, .fld textarea{ width:100%; border:1px solid #e6e5e2; background:rgba(241,240,238,.5);
+  border-radius:.875rem; padding:.75rem 1rem; font-size:.875rem; font-family:inherit; color:inherit;
+  outline:none; transition:border-color .2s, background .2s }
+.fld textarea{ resize:none }
+.fld input:focus, .fld textarea:focus{ border-color:rgba(17,17,17,.3); background:#fff }
+.modal__f{ margin-top:.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.modal__note{ font-size:.75rem; color:rgba(17,17,17,.45) }
+.modal__ok{ display:none; flex-direction:column; align-items:center; text-align:center;
+  padding-block:2rem; gap:1rem }
+.modal--done .modal__ok{ display:flex }
+.modal--done .modal__h, .modal--done form{ display:none }
+.modal__ok .badge{ width:3.5rem; height:3.5rem; display:grid; place-items:center; border-radius:9999px;
+  background:#0a0a0a; color:#cf8047; font-size:1.5rem }
+.modal__ok h2{ font-size:1.5rem; font-weight:600 }
+.modal__ok p{ max-width:36ch; font-size:.875rem; color:rgba(17,17,17,.6) }
+.modal__alt{ display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center }
+@media (min-width:640px){
+  .modal{ align-items:center } .modal__p{ padding:2rem } .modal__h h2{ font-size:1.875rem }
+}
+
+/* --- reveal --------------------------------------------------------------- */
+[data-rv]{ opacity:0 }
+[data-rv="up"]{ transform:translateY(24px) }
+[data-rv="up-lg"]{ transform:translateY(48px) }
+[data-rv="up-sm"]{ transform:translateY(10px) }
+[data-rv="card"]{ transform:translateY(16px) scale(.96) }
+[data-rv="panel"]{ transform:translateY(40px) scale(.99) }
+[data-rv="fade"]{ transform:none }
+[data-rv].is-in{ opacity:1; transform:none;
+  transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1) }
+
+.ln{ display:block; overflow:hidden }
+.ln__i{ display:block; transform:translateY(100%); opacity:0 }
+.is-in .ln__i, .ln.is-in .ln__i{ transform:none; opacity:1;
+  transition:transform .9s cubic-bezier(.215,.61,.355,1), opacity .9s cubic-bezier(.215,.61,.355,1) }
+.wd{ display:inline-block; transform:translateY(24px); opacity:0 }
+.is-in .wd{ transform:none; opacity:1;
+  transition:transform .7s cubic-bezier(.165,.84,.44,1), opacity .7s cubic-bezier(.165,.84,.44,1) }
+
+/* --- reduced motion ------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important }
+  [data-rv], .ln__i, .wd, .hdr, .hero__wm, .nav-ov__i{ opacity:1 !important; transform:none !important }
+  .modal__p{ transform:none !important }
+}
+
+/* --- data error ----------------------------------------------------------- */
+.derr{ min-height:70vh; display:grid; place-items:center; padding:2rem; text-align:center }
+.derr strong{ display:block; font-size:1.5rem; font-weight:600; margin-bottom:.75rem }
+.derr p{ max-width:44ch; font-size:.875rem; color:rgba(17,17,17,.6) }
+.derr code{ background:#f1f0ee; padding:.125rem .375rem; border-radius:.25rem }
 </style>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
-<!-- Plan (tasteskill 2.5)
-  1 kind: service (page type service, site-kind other): a GIS and remote sensing researcher hired for research and consulting.
-  2 deal: hero split · palette stone-blueprint (the warm stone of a drafting table with blueprint blue, the colours of map work) · type outfit (instrument failed hero-lines: a 45-character h1 took 4 lines at 1440) ·
-    nav-split · footer-dark · close-photo re-dealt to the close-word head row (no second photograph beyond the portrait) · rhythm dark-band (projects) ·
-    buttons arrow · mark dots · moment word-highlight (photo-chapters dropped: the project pictures are map figures and charts, too small to run full width)
-  hero (1): the portrait, the float card with the newest paper
-  research (2, g2): the newest paper; the other four and the review work
-  projects (2, g2, ground-inverse): five map figures from the work
-  about (1): word-highlight statement
-  experience (1): three jobs with the employers' logos, two degrees
-  skills (1): eight groups of tools and methods
-  training (1): 55 courses by provider, the newest six
-  footer.closing (1): close head row, footer-dark
-  All copy and lists render from data.json. -->
-<header class="nav nav--split">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#research">Research</a></div>
-      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
-      <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
-      <div class="nav__item"><a class="nav__link" href="#skills">Skills</a></div>
-    </nav>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span><span data-bind="site.logoName">Hafiz Al Rezoan</span></a>
-    <div class="nav__actions">
-      <a class="btn btn--primary" data-main-action href="#contact">Email Hafiz<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ===================== LOADER ===================== -->
+<div class="loader" id="loader" role="status" aria-label="Loading">
+  <div class="loader__c">
+    <div class="loader__brand">
+      <svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+      <span id="ld-name">Hafiz Al Rezoan</span>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
+    <p class="loader__tag" id="ld-tag">Evidence that environmental decisions can rest on.</p>
   </div>
-</header>
-
-<main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><span id="hero-status">Open to research collaboration and GIS projects</span></p>
-        <h1 id="hero-h">GIS and remote sensing researcher</h1>
-        <p class="hero__lead" id="hero-lead">Based in Dhaka, I map land cover, surface heat, air pollution and hazard risk from satellite imagery, drone surveys and field samples. Seven years of work, five peer-reviewed papers.</p>
-        <div class="btn-row"><a class="btn btn--primary" data-main-action id="hero-cta1" href="#contact">Email Hafiz<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" id="hero-cta2" href="#research">Read the papers</a></div>
-        <a class="hero-paper" href="#featured">
-          <span class="hero-paper__row"><span class="hero-paper__dot" aria-hidden="true"></span><span id="float-year">2026</span><span class="muted" id="float-journal">Theoretical and Applied Climatology</span></span>
-          <span class="hero-paper__title" id="float-title">Air pollution and environmental justice in industrial cities of Bangladesh</span>
-        </a>
-      </div>
-      <div class="hero__media span-6 start-7">
-        <img id="hero-img" src="images/avatar-1788710845553.jpg" alt="Hafiz Al Rezoan in a navy suit, arms folded, outdoors" width="450" height="600" fetchpriority="high">
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section g2" id="research" style="--h: 2; --hm: 2" aria-labelledby="research-h">
-    <div class="wrap">
-      <div>
-        <div class="section-head">
-          <h2 id="research-h"><span id="pub-count">Five</span> peer-reviewed papers. <span class="muted">Air, heat, land and water in Bangladesh.</span></h2>
-          <p>Co-authored with geographers at Jahangirnagar University and Shahjalal University, published by Springer.</p>
-        </div>
-        <div class="grid">
-          <article class="span-6 stack-4" id="featured"></article>
-          <div class="span-5 start-8 stack-6">
-            <dl class="stats" id="pub-stats"></dl>
-            <p class="t-lead" id="scholar-note"></p>
-          </div>
-        </div>
-      </div>
-      <div>
-        <ul class="rows" id="pub-list"></ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section g2 ground-inverse" id="projects" style="--h: 2; --hm: 2" aria-labelledby="projects-h">
-    <div class="wrap">
-      <div>
-        <div class="section-head">
-          <h2 id="projects-h">Mapping projects, 2018 to 2024. <span class="muted">Rivers, cities, slopes and coasts.</span></h2>
-        </div>
-        <div class="grid" id="proj-row1"></div>
-      </div>
-      <div><div class="grid" id="proj-row2"></div></div>
-    </div>
-  </section>
-
-  <section class="section statement" id="about" data-moment="word-highlight" aria-label="About Hafiz">
-    <div class="wrap">
-      <p class="t-label">About</p>
-      <p class="mo-wh__text" id="about-statement">Seven years of fieldwork and desk work behind the maps: sediment samples from the lower Meghna, landslide surveys in Chattogram, drone flights over Dhaka. I turn imagery and samples into <strong>evidence</strong> that environmental decisions can rest on.</p>
-    </div>
-  </section>
-
-  <section class="section" id="experience" style="--hm: 2" aria-labelledby="experience-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="experience-h">GIS work since 2019. <span class="muted">Two degrees in geography.</span></h2>
-      </div>
-      <div class="grid">
-        <div class="span-6 stack-5"><h3 class="t-label">Experience</h3><ul class="rows" id="exp-list"></ul></div>
-        <div class="span-6 start-7 stack-5"><h3 class="t-label">Education</h3><ul class="rows" id="edu-list"></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ground-surface" id="skills" aria-labelledby="skills-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="skills-h">Tools and methods. <span class="muted">From the drone to the paper.</span></h2>
-      </div>
-      <div class="grid">
-        <ul class="rows span-6" id="skill-a"></ul>
-        <ul class="rows span-6 start-7" id="skill-b"></ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="training" aria-labelledby="training-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="training-h"><span id="course-count">55</span> courses and seminars since 2023.</h2>
-        <p>Most of them ESRI training in ArcGIS Pro, Python scripting, imagery and deep learning.</p>
-      </div>
-      <div class="grid">
-        <dl class="stats span-5" id="course-stats"></dl>
-        <div class="span-6 start-7 stack-5">
-          <ul class="rows" id="course-list"></ul>
-          <p><a class="link" id="course-more-label" href="courses.html">See all 55 courses</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Email Hafiz about your project.</h2><p class="t-lead" id="close-line">Research collaborations, PhD positions and GIS consulting, from Savar, Dhaka.</p></div>
-      </div>
-      <div class="grid contact-block">
-        <div class="span-6 stack-4">
-          <p class="t-label">Email</p>
-          <p><a class="contact__value link" id="c-email" href="mailto:hafizalrezoan@gmail.com">hafizalrezoan@gmail.com</a></p>
-          <div class="btn-row">
-            <a class="btn btn--primary" id="c-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hafizalrezoan@gmail.com" target="_blank" rel="noopener">Open in Gmail<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-            <button class="btn btn--secondary" id="c-copy" type="button">Copy email</button>
-          </div>
-          <p class="t-small" id="c-copied" role="status" aria-live="polite"></p>
-        </div>
-        <div class="span-5 start-8 stack-4">
-          <p class="t-label">Phone</p>
-          <p><a class="contact__value link" id="c-phone" href="tel:+8801303266100">+880 1303 266 100</a></p>
-          <p class="t-label" style="margin-top: var(--s-6)">Based in</p>
-          <p class="contact__value" id="c-area">Savar, Dhaka, Bangladesh</p>
-        </div>
-      </div>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Hafiz Al Rezoan</a>
-          <p class="footer__lede">GIS and remote sensing research in Bangladesh.</p>
-        </div>
-        <div class="span-2 start-7 footer__col"><h3>Work</h3><ul><li><a href="#research">Research</a></li><li><a href="#projects">Projects</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#training">Training</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a id="foot-email" href="mailto:hafizalrezoan@gmail.com">Email</a></li><li><a id="foot-phone" href="tel:+8801303266100">Phone</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span id="foot-legal">&copy; 2026 Hafiz Al Rezoan</span>
-        <div class="socials"></div>
-      </div>
-    </div>
+  <div class="loader__p">
+    <div class="loader__track"><div class="loader__fill" id="ld-fill"></div></div>
+    <div class="loader__row"><span>Loading</span><span class="loader__n" id="ld-n">000</span></div>
   </div>
-</footer>
+</div>
 
+<div id="app"></div>
+
+<script type="importmap">
+{ "imports": { "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs" } }
+</script>
 <script type="module">
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const strip = s => String(s ?? '').replace(/<[^>]*>/g, '');
-const $ = id => document.getElementById(id);
-const doi = d => !d ? '' : /^https?:/.test(d) ? d : 'https://doi.org/' + d;
-const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
-const firstSentence = s => { const t = strip(s); const m = t.match(/^.*?[.!?](\s|$)/); return (m ? m[0] : t).trim(); };
-const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
+import Lenis from 'lenis';
 
-async function render() {
-  let d;
-  try { d = await fetch('data.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { console.warn('data.json', e); return; }
-  const mail = 'mailto:' + d.contact.email;
-  $('foot-email').href = '#contact';
-  $('foot-phone').href = 'tel:' + d.contact.phoneTel;
-  $('c-email').href = mail; $('c-email').textContent = d.contact.email;
-  $('c-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(d.contact.email);
-  $('c-phone').href = 'tel:' + d.contact.phoneTel; $('c-phone').textContent = d.contact.phone;
-  if (d.contact.area) $('c-area').textContent = d.contact.area + ', Bangladesh';
-  $('c-copy').addEventListener('click', async () => {
-    let ok = false;
-    try { await navigator.clipboard.writeText(d.contact.email); ok = true; } catch {
-      const t = document.createElement('textarea'); t.value = d.contact.email; document.body.append(t); t.select();
-      try { ok = document.execCommand('copy'); } catch {} t.remove();
-    }
-    $('c-copied').textContent = ok ? 'Email address copied.' : 'Select the address above to copy it.';
-  });
-  $('foot-legal').textContent = d.footer?.left || '© ' + new Date().getFullYear() + ' ' + d.profile.name;
+/* ===========================================================================
+   0 — constants
+   =========================================================================== */
+const FONT_BASE = 16, GRID_BASE = 1920, GRID_COEF = 0.6666;
+const FILL_MS = 1300;
 
-  // hero
-  $('hero-status').textContent = strip(d.hero.statusText);
-  $('hero-h').innerHTML = d.hero.headlineLines.join(' ');
-  $('hero-lead').innerHTML = d.hero.lead;
-  $('hero-cta2').href = d.hero.ctaSecondaryHref; $('hero-cta2').textContent = d.hero.ctaSecondaryLabel;
-  $('hero-img').src = d.profile.avatarUrl;
-  const pubs = [...d.publications].sort((a, b) => b.year - a.year);
-  const top = pubs[0];
-  $('float-year').textContent = top.year;
-  $('float-journal').textContent = top.journal.split('·')[0].trim();
-  $('float-title').textContent = top.title.split(':')[0];
+/* Hero portrait. Falls back to the avatar in data.json if this file is absent. */
+const HERO_PORTRAIT = 'images/hero-base.jpg';
 
-  // research
-  $('pub-count').textContent = words[pubs.length] || pubs.length;
-  const f = d.featured;
-  $('pub-stats').innerHTML = (f.stats || []).map(s => `<div><dt>${esc(s.label)}</dt><dd class="t-stat">${esc(s.num)}</dd></div>`).join('');
-  const lab = strip(f.label);
-  $('featured').innerHTML = `
-    <p class="t-label">${esc(lab.charAt(0) + lab.slice(1).toLowerCase())}</p>
-    <h3 class="t-lead" style="font-size: var(--t-h3); line-height: 1.2">${esc(strip(f.headline))}</h3>
-    <p class="paper__meta">${top.authorsHtml} · ${esc(top.journal)}</p>
-    <p class="paper__summary">${esc(firstSentence(f.summary))}</p>
-    <p><a class="link" href="${esc(doi(f.ctaHref))}" target="_blank" rel="noopener">Read the paper on Springer</a></p>`;
-  $('pub-list').innerHTML = pubs.slice(1).map(p => `
-    <li><span class="rows__name"><a class="link" href="${esc(doi(p.doi))}" target="_blank" rel="noopener">${esc(p.title)}</a></span>
-      <span class="rows__value">${esc(p.year)}</span>
-      <p class="paper__meta"><span class="paper__authors">${p.authorsHtml} · </span>${esc(p.journal)}</p></li>`).join('');
-  $('scholar-note').innerHTML = `${d.scholarNote.mainHtml} ${d.scholarNote.subHtml}`;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // projects
-  const projs = [...d.projects].sort((a, b) => b.year - a.year);
-  const tile = (p, span) => {
-    const inner = `<div class="tile__media"><img src="${esc(p.image)}" alt="${esc('Map figure from ' + p.name)}" width="800" height="600" loading="lazy" decoding="async"></div>
-      <div class="tile__head"><h3>${esc(p.name)}</h3></div>
-      <p class="tile__facts">${esc(p.role)} · ${esc(p.year)} · ${esc(p.tools)}</p>
-      <p>${esc(firstSentence(p.desc))}</p>`;
-    return p.link ? `<a class="tile ${span}" href="${esc(p.link)}" target="_blank" rel="noopener">${inner}</a>` : `<article class="tile ${span}">${inner}</article>`;
-  };
-  $('proj-row1').innerHTML = projs.slice(0, 3).map(p => tile(p, 'span-4')).join('');
-  $('proj-row2').innerHTML = projs.slice(3, 5).map((p, i) => tile(p, i ? 'span-6 start-7' : 'span-6')).join('');
+/* ===========================================================================
+   1 — adaptive rem grid (scale-up above 1920)
+   =========================================================================== */
+function applyAdaptiveGrid(){
+  const w = innerWidth;
+  const widthReduction = ((GRID_BASE - w) / GRID_BASE) * 100;
+  const size = FONT_BASE - (FONT_BASE * (widthReduction * GRID_COEF)) / 100;
+  if(size > FONT_BASE) document.documentElement.style.fontSize = size + 'px';
+  else document.documentElement.style.removeProperty('font-size');
+}
+applyAdaptiveGrid();
+addEventListener('resize', applyAdaptiveGrid);
 
-  // about
-  if (d.about.statement) $('about-statement').innerHTML = d.about.statement;
+/* ===========================================================================
+   2 — smooth scroll + scroll lock
+   =========================================================================== */
+scrollTo(0, 0);
+const lenis = new Lenis({ smoothWheel:true });
+(function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })();
 
-  // experience and education
-  $('exp-list').innerHTML = d.experience.map(e => `
-    <li><div class="org"><img class="org__logo" src="${esc(e.imageUrl)}" alt="${esc(e.org)} logo" width="56" height="56" loading="lazy" decoding="async">
-      <div class="stack-2"><span class="rows__name">${esc(e.role)}, ${esc(e.org)}</span>
-      <p class="paper__meta">${esc(e.date)}</p>
-      <p>${esc(e.tasks.join('; '))}.</p></div></div></li>`).join('');
-  $('edu-list').innerHTML = d.education.map(e => `
-    <li><span class="rows__name">${esc(e.school)}</span><span class="rows__value">CGPA ${esc(e.grade)}${esc(e.gradeMax)}</span>
-      <p>${esc(e.degree)}</p><p class="paper__meta">${esc(e.date)}</p></li>`).join('');
+let scrollEnabled = true;
+function stopScroll(){
+  scrollEnabled = false;
+  lenis.stop();
+  const h = document.documentElement;
+  h.style.position = 'relative'; h.style.overflow = 'hidden'; h.style.height = '100%';
+}
+function startScroll(){
+  scrollEnabled = true;
+  lenis.start();
+  const h = document.documentElement;
+  h.style.removeProperty('position'); h.style.removeProperty('overflow'); h.style.removeProperty('height');
+}
+stopScroll();
 
-  // skills
-  const skill = s => `<li><span class="rows__name">${esc(s.heading)}</span><p>${esc(s.chips.join(', '))}</p></li>`;
-  const half = Math.ceil(d.skills.length / 2);
-  $('skill-a').innerHTML = d.skills.slice(0, half).map(skill).join('');
-  $('skill-b').innerHTML = d.skills.slice(half).map(skill).join('');
-
-  // training
-  const n = d.courses.length;
-  $('course-count').textContent = n; $('course-more-label').textContent = `See all ${n} courses`;
-  const by = {}; d.courses.forEach(c => { const k = c.category === 'Other' ? c.org : c.category; by[k] = (by[k] || 0) + 1; });
-  $('course-stats').innerHTML = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd class="t-stat">${v}</dd></div>`).join('');
-  const row = c => `<li><span class="rows__name">${esc(c.name)}</span><span class="rows__value">${esc(c.duration || c.date)}</span></li>`;
-  $('course-list').innerHTML = d.courses.slice(0, 6).map(row).join('');
-
-  // contact
-  $('close-h').innerHTML = strip(d.contact.heading);
+function scrollToId(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  scrollEnabled = false;
+  setTimeout(() => {
+    scrollTo({ top: el.getBoundingClientRect().top + pageYOffset, behavior:'smooth' });
+    setTimeout(() => { scrollEnabled = true; }, 100);
+  }, 50);
 }
 
-document.documentElement.classList.add('m-enter');
-await render();
-setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
-await import('./assets/system.js');
-await import('./assets/motion/motion.js');
-await import('./assets/layout/layout.js');
+/* ===========================================================================
+   3 — spring helper (stands in for react-spring on hovers)
+   =========================================================================== */
+function spring(tension, friction, onFrame){
+  let x = 0, v = 0, target = 0, running = false;
+  function step(){
+    const a = tension * (target - x) - friction * v;
+    v += a * (1/60); x += v * (1/60);
+    if(Math.abs(target - x) < 0.001 && Math.abs(v) < 0.001){ x = target; v = 0; running = false; onFrame(x); return; }
+    onFrame(x); requestAnimationFrame(step);
+  }
+  return to => { target = to; if(!running){ running = true; requestAnimationFrame(step); } };
+}
+
+const canHover = matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* Binds a 0→1 spring to enter/leave on `trigger`, applying `render(t)` to `el`. */
+function hover(trigger, el, tension, friction, render){
+  if(!canHover || reduceMotion || !trigger || !el) return;
+  const set = spring(tension, friction, t => render(el, t));
+  trigger.addEventListener('mouseenter', () => set(1));
+  trigger.addEventListener('mouseleave', () => set(0));
+}
+const rTranslateY  = px => (el,t) => el.style.transform = `translateY(${-px*t}px)`;
+const rScale       = to => (el,t) => el.style.transform = `scale(${1 + (to-1)*t})`;
+const rTranslateX  = px => (el,t) => el.style.transform = `translateX(${px*t}px)`;
+const rFadeLift    = (px,from) => (el,t) => {
+  el.style.transform = `translateY(${-px*t}px)`; el.style.opacity = from + (1-from)*t;
+};
+const rFadeSlideX  = (px,from) => (el,t) => {
+  el.style.transform = `translateX(${px*t}px)`; el.style.opacity = from + (1-from)*t;
+};
+
+/* ===========================================================================
+   4 — reveal helpers
+   =========================================================================== */
+let introReady = false;
+const gatedQueue = [];
+function whenReady(fn){ introReady ? fn() : gatedQueue.push(fn); }
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target;
+    io.unobserve(el);
+    const delay = +el.dataset.rvDelay || 0;
+    const run = () => setTimeout(() => el.classList.add('is-in'), delay);
+    el.dataset.rvGated === '1' ? whenReady(run) : run();
+  });
+}, { threshold:0.06, rootMargin:'0px 0px -40px' });
+
+function observeReveals(root=document){
+  root.querySelectorAll('[data-rv]:not(.is-in)').forEach(el => io.observe(el));
+}
+
+/* Safety net. IntersectionObserver callbacks can be coalesced or dropped when
+   the tab is throttled or the user scrolls fast, and a missed one would leave a
+   section permanently at opacity 0. Anything that has reached this far up the
+   viewport gets revealed outright, stagger or not. */
+function sweepReveals(){
+  document.querySelectorAll('[data-rv]:not(.is-in)').forEach(el => {
+    if(el.dataset.rvGated === '1' && !introReady) return;
+    if(el.getBoundingClientRect().top < innerHeight * 0.85){
+      io.unobserve(el);
+      el.classList.add('is-in');
+    }
+  });
+}
+
+/* Wraps each given line in a clip span so the inner line slides up from it. */
+function lines(arr, stagger=0){
+  return arr.map((t,i) =>
+    `<span class="ln"><span class="ln__i" style="transition-delay:${i*stagger}ms">${t}</span></span>`
+  ).join('');
+}
+/* Wraps each word in its own span for the staggered word reveal, walking text
+   nodes so inline markup (<strong>, <em>) survives the split. */
+function wordsEl(el, stagger=35){
+  const walk = node => {
+    [...node.childNodes].forEach(n => {
+      if(n.nodeType === 3){
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if(!part) return;
+          if(!part.trim()){ frag.appendChild(document.createTextNode(part)); return; }
+          const s = document.createElement('span');
+          s.className = 'wd'; s.textContent = part;
+          frag.appendChild(s);
+        });
+        n.replaceWith(frag);
+      } else if(n.nodeType === 1){ walk(n); }
+    });
+  };
+  walk(el);
+  [...el.querySelectorAll('.wd')].forEach((s,i) => s.style.transitionDelay = (i*stagger)+'ms');
+}
+
+/* ===========================================================================
+   5 — icons
+   =========================================================================== */
+const I = {
+  logo:'<svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>',
+  right:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  upRight:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  star:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg>',
+  globe:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 2.75c2.6 2.3 4 5.8 4 9.25s-1.4 6.95-4 9.25c-2.6-2.3-4-5.8-4-9.25s1.4-6.95 4-9.25zM2.75 12h18.5"/></svg>',
+  x:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>',
+  dot:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg>',
+  grid:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  mail:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>',
+  phone:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>',
+  pin:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'
+};
+
+/* ===========================================================================
+   6 — small utils
+   =========================================================================== */
+const esc = s => s == null ? '' : String(s).replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const raw = s => s == null ? '' : String(s);
+const stripTags = s => String(s || '').replace(/<[^>]*>/g, '');
+
+function pill({label, href, onClick, variant='dark', arrow=null, id='', type=''}){
+  const cls = `pill pill--${variant}${arrow ? ' pill--arrow' : ''}`;
+  const badge = arrow
+    ? `<span class="pill__b">${arrow === 'up-right' ? I.upRight : I.right}</span>` : '';
+  const inner = `<span class="pill__s"><span class="pill__i">${esc(label)}${badge}</span></span>`;
+  if(href) return `<a class="${cls}" href="${esc(href)}"${id?` id="${id}"`:''}${/^https?:/.test(href)?' target="_blank" rel="noopener"':''}>${inner}</a>`;
+  return `<button class="${cls}"${id?` id="${id}"`:''}${type?` type="${type}"`:' type="button"'}${onClick?` data-act="${onClick}"`:''}>${inner}</button>`;
+}
+
+/* ===========================================================================
+   7 — render
+   =========================================================================== */
+const NAV = [
+  ['Home','home'], ['Work','works'], ['Research','research'],
+  ['Services','services'], ['About','about'], ['Contact','__modal']
+];
+
+function render(d){
+  const p = d.profile, c = d.contact, h = d.hero;
+  const pubs = [...(d.publications||[])].sort((a,b)=>(b.year||0)-(a.year||0));
+  const projects = d.projects || [];
+  const skills = d.skills || [];
+  const orgs = [...new Set((d.experience||[]).map(e=>e.org))];
+  const schools = [...new Set((d.education||[]).map(e=>e.school))];
+  const affiliations = [...orgs, ...schools].slice(0,8);
+  const years = (d.about?.stats?.[0]?.num) || '7';
+
+  document.title = `${p.name} — GIS & Remote Sensing Researcher`;
+
+  /* --- header ------------------------------------------------------------ */
+  const navLinks = NAV.map(([label,id],i) =>
+    `<li><button class="nav-lk" data-go="${id}"${i===0?' aria-current="page"':''}><span class="lift">${esc(label)}${label==='Services'?'<span class="caret">▾</span>':''}</span></button></li>`
+  ).join('');
+
+  const header = `
+  <header class="hdr" id="hdr">
+    <div class="shell hdr__in">
+      <button class="brand" data-go="home" aria-label="${esc(p.name)} — back to top">
+        ${I.logo}<span>${esc(d.site.logoName)}</span>
+      </button>
+      <nav class="hdr__nav" aria-label="Primary"><ul>${navLinks}</ul></nav>
+      <div class="hdr__r">
+        <div class="clock">
+          <span class="clock__l">Dhaka</span>
+          <span class="clock__t" id="clk-t">9:41am</span>
+          <span class="clock__s">•</span>
+          <span class="clock__d" id="clk-d">12 March, 2025</span>
+        </div>
+        <button class="menu-btn" id="menu-open" aria-label="Open menu">
+          <span class="menu-btn__s">${I.grid}<span class="menu-btn__t">Menu</span></span>
+        </button>
+      </div>
+    </div>
+  </header>`;
+
+  /* --- hero -------------------------------------------------------------- */
+  const heroLines = ['Satellite imagery,', 'field samples,', 'real evidence.'];
+  const stars = Array.from({length: Math.min(pubs.length, 5)}, () => I.star).join('');
+
+  // Each carousel item shows a real project map in the tile. Matched by name so
+  // it survives data.json edits; a project that goes missing just falls back to
+  // the logo mark rather than leaving a hole.
+  const hero = `
+  <section class="hero" id="home">
+    <div class="liquid liquid--ph" id="liquid" aria-hidden="true"></div>
+    <div class="hero__veil"></div>
+    <div class="hero__wm" id="hero-wm" aria-hidden="true">REZOAN</div>
+
+    <div class="shell hero__grid">
+      <div class="hero__media" data-rv="card" data-rv-gated="1" data-rv-delay="350">
+        <figure class="portrait">
+          <img id="hero-img" src="${esc(HERO_PORTRAIT)}" alt="${esc(p.name)}, ${esc(p.shortTitle)}"
+               width="1611" height="2000" fetchpriority="high" decoding="async">
+          <figcaption><span class="dot"></span>${esc(h.statusText)}</figcaption>
+        </figure>
+      </div>
+
+      <div class="hero__l">
+        <p class="eyebrow" data-rv="up-sm" data-rv-gated="1" data-rv-delay="200">GIS &amp; Remote Sensing</p>
+        <h1 data-rv="fade" data-rv-gated="1" data-rv-delay="250">${lines(heroLines, 120)}</h1>
+        <div class="rating" data-rv="up-sm" data-rv-gated="1" data-rv-delay="650">
+          <span class="rating__s">${stars}</span>
+          <span class="rating__t">${pubs.length} peer-reviewed papers</span>
+        </div>
+        <div class="hero__cta" data-rv="up-sm" data-rv-gated="1" data-rv-delay="750">
+          ${pill({label:'Email Hafiz', onClick:'modal', variant:'dark', arrow:'right'})}
+          ${pill({label:'View work', onClick:'go:works', variant:'outline'})}
+        </div>
+      </div>
+
+      <div class="hero__r">
+        <div class="partners" data-rv="up" data-rv-gated="1" data-rv-delay="550">
+          <p class="partners__l">Affiliations</p>
+          <div class="partners__g">
+            ${affiliations.map(n=>`<span class="partners__i">${I.dot}<span>${esc(n)}</span></span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shell hero__bar" data-rv="fade" data-rv-gated="1" data-rv-delay="900">
+      <span>Working since 2019</span>
+      <span class="mid">${esc(p.location)}</span>
+      <span class="end">Scroll to explore <span aria-hidden="true">↓</span></span>
+    </div>
+  </section>`;
+
+  /* --- about ------------------------------------------------------------- */
+  const statement = d.about?.statement || (d.about?.paragraphs||[]).join(' ');
+  const about = `
+  <section class="about" id="about">
+    <div class="shell about__in">
+      <div class="about__l">
+        <span class="about__globe" aria-hidden="true">${I.globe}</span>
+        <p class="eyebrow" style="position:relative" data-rv="up-sm">About</p>
+        <div class="about__note" data-rv="up">
+          ${I.globe}<span>Based in ${esc(c.area || p.location)} — fieldwork across Bangladesh.</span>
+        </div>
+      </div>
+      <div class="about__r">
+        <h2 id="about-st" data-rv="fade">${raw(statement)}</h2>
+        <div class="about__f" data-rv="up" data-rv-delay="200">
+          <div>
+            <p class="about__fl">Get in touch</p>
+            <div class="chips">
+              <a class="chip chip--a" href="mailto:${esc(c.email)}" aria-label="Email">${I.mail}</a>
+              <a class="chip" href="tel:${esc(c.phoneTel)}" aria-label="Phone">${I.phone}</a>
+              <a class="chip" href="#contact" aria-label="Location">${I.pin}</a>
+            </div>
+          </div>
+          ${pill({label:'Read the papers', onClick:'go:research', variant:'outline', arrow:'right'})}
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+  /* --- band -------------------------------------------------------------- */
+  const bandItems = [
+    ['Map','light'], ['Measure','accent'], ['__arrow','dark'], ['Decide','ghost']
+  ];
+  const band = `
+  <section class="band" aria-label="How the work runs">
+    <ul class="shell">
+      ${bandItems.map(([w,v],i)=>`
+        <li data-rv="up" data-rv-delay="${i*120}">
+          <div class="band__t band__t--${v}">${w==='__arrow' ? I.right : esc(w)}</div>
+        </li>`).join('')}
+    </ul>
+  </section>`;
+
+  /* --- portfolio --------------------------------------------------------- */
+  const sortedProjects = [...projects].sort((a,b)=>(+b.year||0)-(+a.year||0));
+  const works = `
+  <section class="works" id="works">
+    <div class="shell works__in">
+      <div class="works__h">
+        <span class="eyebrow eyebrow--ring" data-rv="up-sm">Portfolio</span>
+        <h2 data-rv="fade" data-rv-delay="120">${lines(['Mapping projects'])}</h2>
+      </div>
+      <ul class="works__g">
+        ${sortedProjects.map((pr,i)=>{
+          const tags = (pr.tools||'').split(',').map(t=>t.trim()).filter(Boolean);
+          const cls = `work${pr.image ? ' work--img' : ''}`;
+          const tag = `<a class="${cls}"${pr.link?` href="${esc(pr.link)}" target="_blank" rel="noopener"`:''}>`;
+          return `<li data-rv="up-lg" data-rv-delay="${i*90}">
+            ${pr.link ? tag : `<article class="${cls}">`}
+              ${pr.image?`<img class="work__img" src="${esc(pr.image)}" alt="Map output from ${esc(pr.name)}" loading="lazy" decoding="async">`:''}
+              <div class="work__meta">
+                <span>${esc(pr.role)} — ${esc(pr.year)}</span>
+                <span class="work__badge">${I.upRight}</span>
+              </div>
+              <div class="work__wm">${I.logo}</div>
+              <div class="work__b">
+                <h3>${esc(pr.name)}</h3>
+                <p>${esc(pr.desc)}</p>
+                <div class="work__tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+              </div>
+            ${pr.link ? '</a>' : '</article>'}
+          </li>`;
+        }).join('')}
+      </ul>
+    </div>
+  </section>`;
+
+  /* --- research ---------------------------------------------------------- */
+  const f = d.featured;
+  const sn = d.scholarNote;
+  const research = `
+  <section class="res" id="research">
+    <div class="shell res__in">
+      <span class="eyebrow" data-rv="up-sm">Research</span>
+      <h2 data-rv="fade" data-rv-delay="120">${lines([`${pubs.length} peer-reviewed papers`])}</h2>
+
+      ${f ? `<div class="feat" data-rv="panel">
+        <p class="feat__l">${esc(f.label)}</p>
+        <h3>${raw(f.headline)}</h3>
+        <p>${esc(stripTags(f.summary).slice(0, 460))}…</p>
+        <div class="feat__cta">${pill({label:'Read the paper', href:f.ctaHref, variant:'dark', arrow:'up-right'})}</div>
+        <div class="feat__s">
+          ${(f.stats||[]).map(s=>`<div><div class="n">${esc(s.num)}</div><div class="l">${esc(s.label)}</div></div>`).join('')}
+        </div>
+      </div>` : ''}
+
+      <ul>
+        ${pubs.map((pu,i)=>`
+          <li class="pub" data-rv="up" data-rv-delay="${i*80}">
+            ${pu.doi ? `<a class="pub__r" href="https://doi.org/${encodeURI(pu.doi)}" target="_blank" rel="noopener">` : '<div class="pub__r">'}
+              <span class="pub__y">${esc(pu.year)}</span>
+              <span class="pub__m">
+                <span class="pub__t">${esc(pu.title)}</span>
+                <span class="pub__a">${raw(pu.authorsHtml || esc(pu.authors||''))}</span>
+                <span class="pub__j">${esc(pu.journal)}</span>
+              </span>
+              ${pu.doi ? `<span class="pub__b">${I.upRight}</span>` : ''}
+            ${pu.doi ? '</a>' : '</div>'}
+          </li>`).join('')}
+      </ul>
+
+      ${sn ? `<div class="scholar" data-rv="up">
+        <div>
+          <p class="scholar__t">${esc(sn.label)}</p>
+          <p>${raw(sn.mainHtml)}</p>
+          <p>${raw(sn.subHtml)}</p>
+        </div>
+      </div>` : ''}
+    </div>
+  </section>`;
+
+  /* --- services ---------------------------------------------------------- */
+  const services = `
+  <section class="svc" id="services">
+    <div class="shell svc__in">
+      <span class="eyebrow" data-rv="up-sm">Services</span>
+      <h2 data-rv="fade" data-rv-delay="120">${lines(['What I do best'])}</h2>
+      <ul>
+        ${skills.map((g,i)=>`
+          <li class="srow" data-rv="up" data-rv-delay="${i*80}">
+            <div class="srow__r">
+              <span class="srow__n">${String(i+1).padStart(2,'0')}</span>
+              <h3 class="srow__t">${esc(g.heading)}</h3>
+              <p class="srow__d">${esc((g.chips||[]).slice(0,5).join(' · '))}</p>
+              <span class="srow__b">${I.upRight}</span>
+            </div>
+          </li>`).join('')}
+      </ul>
+    </div>
+  </section>`;
+
+  /* --- stats ------------------------------------------------------------- */
+  const statItems = [
+    { v: pubs.length,              suf:'',  label:'Peer-reviewed papers' },
+    { v: (d.courses||[]).length,   suf:'',  label:'Courses and seminars' },
+    { v: parseInt(years,10) || 7,  suf:'+', label:'Years in GIS' },
+    { v: orgs.length,              suf:'',  label:'Research organisations' }
+  ];
+  const stats = `
+  <section class="stats" aria-label="By the numbers">
+    <div class="shell stats__in">
+      <div class="stats__p" data-rv="panel">
+        <span class="eyebrow eyebrow--light">By the numbers</span>
+        <h2 data-rv="fade" data-rv-delay="120">${lines(['Proof in the work, not the words.'])}</h2>
+        <ul class="stats__g">
+          ${statItems.map((s,i)=>`
+            <li data-rv="up" data-rv-delay="${i*90}">
+              <div class="stat__n"><span class="cnt" data-to="${s.v}">0</span>${esc(s.suf)}</div>
+              <div class="stat__l">${esc(s.label)}</div>
+            </li>`).join('')}
+        </ul>
+      </div>
+    </div>
+  </section>`;
+
+  /* --- footer ------------------------------------------------------------ */
+  const col = (title, items) => `
+    <div class="ft__col">
+      <h3>${esc(title)}</h3>
+      <ul>${items.map(([l,href,go])=>`
+        <li><a class="alink"${href?` href="${esc(href)}"`:''}${go?` data-go="${go}"`:''}${/^https?:/.test(href||'')?' target="_blank" rel="noopener"':''}><span class="alink__s">${esc(l)}</span></a></li>`).join('')}</ul>
+    </div>`;
+
+  const footer = `
+  <footer class="ft" id="contact">
+    <div class="shell ft__in">
+      <div class="ft__cta">
+        <h2 data-rv="fade">${lines(['Have a project or','position in mind?'], 100)}</h2>
+        ${pill({label:'Email Hafiz', onClick:'modal', variant:'light', arrow:'up-right'})}
+      </div>
+
+      <div class="ft__cols">
+        <div class="ft__brand">
+          <span class="b">${I.logo}<span>${esc(d.site.logoName)}</span></span>
+          <p>${esc(stripTags(h.lead))}</p>
+        </div>
+        ${col('Research', [
+          ['Publications','', 'research'],
+          ['Projects','', 'works'],
+          ['Services','', 'services']
+        ])}
+        ${col('Profile', [
+          ['About','', 'about'],
+          ['Courses and seminars','courses.html'],
+          ['Google Scholar','https://scholar.google.com/citations?user=']
+        ].filter(x => x[0] !== 'Google Scholar'))}
+        ${col('Contact', [
+          ['Email', `mailto:${c.email}`],
+          ['Phone', `tel:${c.phoneTel}`],
+          [c.area || p.location, '']
+        ])}
+      </div>
+
+      <div class="ft__legal">
+        <span>${esc(d.footer.left)}</span>
+        <span>${esc(d.footer.right)}</span>
+      </div>
+    </div>
+    <div class="ft__wm" aria-hidden="true">REZOAN</div>
+  </footer>`;
+
+  /* --- overlays ---------------------------------------------------------- */
+  const navOverlay = `
+  <div class="nav-ov" id="nav-ov" hidden>
+    <div class="shell nav-ov__t">
+      <span class="brand">${I.logo}<span>${esc(d.site.logoName)}</span></span>
+      <button class="nav-ov__x" id="menu-close">${I.x}<span>Close</span></button>
+    </div>
+    <nav class="shell nav-ov__m" aria-label="Menu">
+      <ul>
+        ${NAV.map(([label,id],i)=>`
+          <li><button class="nav-ov__i" data-go="${id}" style="transition-delay:${i*45+80}ms">
+            <span class="n">0${i+1}</span><span class="t">${esc(label)}</span>
+          </button></li>`).join('')}
+      </ul>
+    </nav>
+    <div class="shell nav-ov__b">
+      <span>Dhaka — <span id="clk-t2">9:41am</span></span>
+      <button data-act="modal">Email Hafiz →</button>
+    </div>
+  </div>`;
+
+  const modal = `
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h" hidden>
+    <div class="modal__p" id="modal-p">
+      <button class="modal__x" id="modal-close" aria-label="Close">${I.x}</button>
+      <div class="modal__h">
+        <span class="modal__k">Start a conversation</span>
+        <h2 id="modal-h">Tell me what you're working on.</h2>
+      </div>
+      <form id="modal-form" novalidate>
+        <label class="fld"><span>Name</span><input name="name" type="text" required placeholder="Your name"></label>
+        <label class="fld"><span>Email</span><input name="email" type="email" required placeholder="you@institution.edu"></label>
+        <label class="fld"><span>Project</span><textarea name="project" rows="4" required placeholder="A few words about the project, area of interest and timeline."></textarea></label>
+        <div class="modal__f">
+          <span class="modal__note">Replies within one business day.</span>
+          ${pill({label:'Send request', variant:'dark', arrow:'up-right', type:'submit', id:'modal-send'})}
+        </div>
+      </form>
+      <div class="modal__ok">
+        <span class="badge">${I.logo}</span>
+        <h2>Your mail app is open</h2>
+        <p>I've composed the message to <strong>${esc(c.email)}</strong> with your details — just hit send. If nothing opened, copy the address below.</p>
+        <div class="modal__alt">
+          ${pill({label:'Copy email', onClick:'copy', variant:'light'})}
+          ${pill({label:'Open in Gmail', href:`https://mail.google.com/mail/?view=cm&fs=1&to=${c.email}`, variant:'outline'})}
+        </div>
+        ${pill({label:'Close', onClick:'close-modal', variant:'dark'})}
+      </div>
+    </div>
+  </div>`;
+
+  document.getElementById('app').innerHTML =
+    header +
+    `<main id="main">${hero}${about}${band}${works}${research}${services}${stats}</main>` +
+    footer + navOverlay + modal;
+}
+
+/* ===========================================================================
+   9 — wiring
+   =========================================================================== */
+function openModal(){
+  const m = document.getElementById('modal');
+  m.hidden = false; stopScroll();
+  requestAnimationFrame(() => m.classList.add('is-open'));
+  setTimeout(() => m.querySelector('input')?.focus(), 420);
+}
+function closeModal(){
+  const m = document.getElementById('modal');
+  m.classList.remove('is-open'); startScroll();
+  setTimeout(() => {
+    m.hidden = true;
+    m.classList.remove('modal--done');
+    document.getElementById('modal-form')?.reset();
+  }, 300);
+}
+function openMenu(){
+  const n = document.getElementById('nav-ov');
+  n.hidden = false; stopScroll();
+  requestAnimationFrame(() => n.classList.add('is-open'));
+}
+function closeMenu(){
+  const n = document.getElementById('nav-ov');
+  n.classList.remove('is-open'); startScroll();
+  setTimeout(() => { n.hidden = true; }, 450);
+}
+
+function wire(d){
+  /* delegated navigation + actions */
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]');
+    if(go){
+      const id = go.dataset.go;
+      if(!document.getElementById('nav-ov').hidden) closeMenu();
+      if(id === '__modal'){ setTimeout(openModal, 120); return; }
+      setTimeout(() => scrollToId(id), 60);
+      return;
+    }
+    const act = e.target.closest('[data-act]');
+    if(!act) return;
+    const a = act.dataset.act;
+    if(a === 'modal'){ if(!document.getElementById('nav-ov').hidden) closeMenu(); setTimeout(openModal, 120); }
+    else if(a === 'close-modal') closeModal();
+    else if(a.startsWith('go:')) scrollToId(a.slice(3));
+    else if(a === 'copy'){
+      navigator.clipboard?.writeText(d.contact.email);
+      const lbl = act.querySelector('.pill__i');
+      if(lbl){ const t = lbl.childNodes[0]; const old = t.nodeValue; t.nodeValue = 'Copied'; setTimeout(()=>{ t.nodeValue = old; }, 1600); }
+    }
+  });
+
+  /* menu + modal open/close */
+  document.getElementById('menu-open').addEventListener('click', openMenu);
+  document.getElementById('menu-close').addEventListener('click', closeMenu);
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal').addEventListener('click', e => {
+    if(e.target.id === 'modal') closeModal();
+  });
+  document.getElementById('modal-p').addEventListener('click', e => e.stopPropagation());
+  addEventListener('keydown', e => {
+    if(e.key !== 'Escape') return;
+    if(!document.getElementById('modal').hidden) closeModal();
+    else if(!document.getElementById('nav-ov').hidden) closeMenu();
+  });
+
+  /* form — no backend, so compose a real mail draft rather than fake a send */
+  document.getElementById('modal-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    if(!f.name.value.trim() || !f.email.value.trim() || !f.project.value.trim()){
+      f.querySelector('input:invalid, textarea:invalid, input[value=""]')?.focus();
+      [...f.elements].find(el => el.required && !el.value.trim())?.focus();
+      return;
+    }
+    const send = document.getElementById('modal-send');
+    const lbl = send.querySelector('.pill__i').childNodes[0];
+    lbl.nodeValue = 'Sending…';
+
+    const body = `${f.project.value}\n\n—\n${f.name.value}\n${f.email.value}`;
+    const href = `mailto:${d.contact.email}`
+      + `?subject=${encodeURIComponent('Project enquiry from ' + f.name.value)}`
+      + `&body=${encodeURIComponent(body)}`;
+    setTimeout(() => {
+      location.href = href;
+      document.getElementById('modal').classList.add('modal--done');
+      lbl.nodeValue = 'Send request';
+    }, 450);
+  });
+
+  /* clock — Dhaka, where he works */
+  const fmtT = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Dhaka', hour:'numeric', minute:'2-digit', hour12:true });
+  const fmtD = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Dhaka', day:'numeric', month:'long', year:'numeric' });
+  function tickClock(){
+    const now = new Date();
+    const t = fmtT.format(now).replace(/\s?(AM|PM)/i, m => m.trim().toLowerCase());
+    const [dd, mm, yy] = fmtD.format(now).split(' ');
+    const d2 = `${dd} ${mm}, ${yy}`;
+    const a = document.getElementById('clk-t'), b = document.getElementById('clk-d'), c2 = document.getElementById('clk-t2');
+    if(a) a.textContent = t; if(b) b.textContent = d2; if(c2) c2.textContent = t;
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* hovers */
+  document.querySelectorAll('.pill').forEach(btn => {
+    hover(btn, btn.querySelector('.pill__s'), 320, 18, rScale(1.04));
+    const ic = btn.querySelector('.pill__b .ic');
+    if(ic){
+      const up = btn.querySelector('.pill__b svg path[d^="M7 17"]');
+      hover(btn, ic, 320, 18, up
+        ? (el,t) => el.style.transform = `translate(${2*t}px,${-2*t}px)`
+        : (el,t) => el.style.transform = `translate(${3*t}px,0)`);
+    }
+  });
+  document.querySelectorAll('.nav-lk').forEach(b => hover(b, b.querySelector('.lift'), 320, 22, rFadeLift(2, .8)));
+  document.querySelectorAll('.alink').forEach(a => hover(a, a.querySelector('.alink__s'), 320, 22, rFadeSlideX(4, .65)));
+  const brand = document.querySelector('.hdr .brand');
+  if(brand) hover(brand, brand, 320, 18, rScale(1.04));
+  const mb = document.getElementById('menu-open');
+  if(mb) hover(mb, mb.querySelector('.menu-btn__s'), 320, 18, rScale(1.05));
+  document.querySelectorAll('.partners__i').forEach(s => hover(s, s, 320, 20, rFadeLift(2, .7)));
+  document.querySelectorAll('.chip').forEach(ch => hover(ch, ch.querySelector('.ic'), 320, 16, rScale(1.18)));
+  document.querySelectorAll('.band__t').forEach(t => hover(t, t, 300, 18, rScale(1.03)));
+  document.querySelectorAll('.work').forEach(w => {
+    hover(w, w, 260, 22, (el,t) => el.style.transform = `translateY(${-8*t}px) scale(${1 + .012*t})`);
+    const b = w.querySelector('.work__badge');
+    hover(w, b, 280, 18, (el,t) => el.style.transform = `rotate(${45*t}deg) scale(${1 + .08*t})`);
+  });
+  document.querySelectorAll('.srow__r, .pub__r').forEach(r => {
+    hover(r, r, 240, 26, (el,t) => {
+      el.style.background = `rgba(241,240,238,${t})`;
+      el.style.paddingLeft  = (1.5 + 0.5*t) + 'rem';
+      el.style.paddingRight = (1.5 - 0.25*t) + 'rem';
+    });
+    const b = r.querySelector('.srow__b, .pub__b');
+    if(b) hover(r, b, 300, 18, rTranslateX(5));
+  });
+
+  /* word reveal on the about statement */
+  const st = document.getElementById('about-st');
+  if(st && !reduceMotion) wordsEl(st, 35);
+
+  /* stats count-up, driven by scroll progress — and the reveal safety sweep */
+  const counters = [...document.querySelectorAll('.cnt')];
+  {
+    let t0 = 0;
+    const update = () => {
+      const now = performance.now();
+      if(now - t0 < 30) return;
+      t0 = now;
+      sweepReveals();
+      counters.forEach(el => {
+        const r = el.getBoundingClientRect();
+        const start = innerHeight;                       // top hits viewport bottom
+        const end   = innerHeight / 2 - r.height / 2;    // centre hits viewport centre
+        const prog  = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
+        el.textContent = Math.round(prog * (+el.dataset.to || 0));
+      });
+    };
+    addEventListener('scroll', update, { passive:true });
+    lenis.on('scroll', update);
+    update();
+  }
+
+  observeReveals();
+}
+
+/* ===========================================================================
+   10 — loader + boot
+   =========================================================================== */
+const easeInOutCubic = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+
+function runLoader(){
+  return new Promise(resolve => {
+    const fill = document.getElementById('ld-fill');
+    const num  = document.getElementById('ld-n');
+    const t0   = performance.now();
+    (function step(now){
+      const t = Math.min((now - t0) / FILL_MS, 1);
+      const pct = Math.round(easeInOutCubic(t) * 100);
+      fill.style.width = pct + '%';
+      num.textContent = String(pct).padStart(3, '0');
+      if(t < 1) requestAnimationFrame(step); else resolve();
+    })(t0);
+  });
+}
+
+function exitLoader(){
+  const ld = document.getElementById('loader');
+  ld.classList.add('loader--out');
+  const done = () => {
+    ld.remove();
+    introReady = true;
+    startScroll();
+    gatedQueue.splice(0).forEach(fn => fn());
+    document.getElementById('hdr')?.classList.add('is-in');
+    setTimeout(() => document.getElementById('hero-wm')?.classList.add('is-in'), 300);
+  };
+  reduceMotion ? done() : setTimeout(done, 760);
+}
+
+async function boot(){
+  const loading = runLoader();
+  let data = null, err = null;
+  try{
+    const r = await fetch(`data.json?t=${Date.now()}`, { cache:'no-store' });
+    if(!r.ok) throw new Error(`HTTP ${r.status}`);
+    data = await r.json();
+  }catch(e){ err = e; }
+
+  if(err){
+    await loading;
+    const http = /^https?:/i.test(document.baseURI || '');
+    document.getElementById('app').innerHTML = `
+      <div class="derr"><div>
+        <strong>Portfolio data didn't load</strong>
+        <p>${http
+          ? `Could not read <code>data.json</code> — ${esc(err.message)}. Check it sits beside <code>index.html</code> on the server.`
+          : `This page is open straight from disk, so it can't read <code>data.json</code>. Serve the folder over http — run <code>preview.ps1</code>, then open <code>http://localhost:4321</code>.`}</p>
+      </div></div>`;
+    document.getElementById('loader').classList.add('loader--out');
+    setTimeout(() => { document.getElementById('loader')?.remove(); startScroll(); }, 760);
+    console.error(err);
+    return;
+  }
+
+  render(data);
+  wire(data);
+  // fall back to the avatar in data.json if the portrait file isn't there
+  const portrait = document.getElementById('hero-img');
+  if(portrait && data.profile.avatarUrl){
+    portrait.addEventListener('error', () => { portrait.src = data.profile.avatarUrl; }, { once:true });
+  }
+
+  await loading;
+  exitLoader();
+}
+
+boot();
 </script>
 </body>
 </html>
