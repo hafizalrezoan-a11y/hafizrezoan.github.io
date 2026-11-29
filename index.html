@@ -253,11 +253,17 @@ img{ display:block }
 .about__f{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
   gap:1.5rem; border-top:1px solid #e6e5e2; padding-top:1.5rem }
 .about__fl{ font-size:.875rem; color:rgba(17,17,17,.45) }
-.chips{ display:flex; gap:.5rem; margin-top:.75rem }
-.chip{ width:2.25rem; height:2.25rem; display:grid; place-items:center; border-radius:9999px;
-  font-size:.875rem; background:#f1f0ee; color:rgba(17,17,17,.7) }
+/* Labelled, full-size targets. These were 26px unlabelled icon dots with no
+   tooltip — too small to hit and impossible to identify. */
+.chips{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem }
+.chip{ display:inline-flex; align-items:center; gap:.5rem; min-height:max(2.75rem, 40px);
+  padding:.6rem 1.1rem; border-radius:9999px; font-size:.85rem; font-weight:500;
+  font-family:inherit; border:0; cursor:pointer; text-decoration:none;
+  background:#f1f0ee; color:rgba(17,17,17,.78); transition:background .2s, color .2s }
+.chip:hover{ background:#e3e2df; color:#111 }
 .chip--a{ background:#b15f2c; color:#fff }
-.chip .ic{ will-change:transform }
+.chip--a:hover{ background:#97501f; color:#fff }
+.chip .ic{ font-size:1rem; will-change:transform; flex:none }
 @media (min-width:640px){
   .about__in{ padding-inline:2rem } .about__globe{ font-size:16rem } .about h2{ font-size:1.875rem }
 }
@@ -867,9 +873,16 @@ function render(d){
           <div>
             <p class="about__fl">Get in touch</p>
             <div class="chips">
-              <a class="chip chip--a" href="mailto:${esc(c.email)}" aria-label="Email">${I.mail}</a>
-              <a class="chip" href="tel:${esc(c.phoneTel)}" aria-label="Phone">${I.phone}</a>
-              <a class="chip" href="#contact" aria-label="Location">${I.pin}</a>
+              <button class="chip chip--a" type="button" data-act="modal" title="Email ${esc(c.email)}">
+                ${I.mail}<span>Email</span>
+              </button>
+              <a class="chip" href="tel:${esc(c.phoneTel)}" title="Call ${esc(c.phone)}">
+                ${I.phone}<span>${esc(c.phone)}</span>
+              </a>
+              <a class="chip" href="https://www.google.com/maps/search/${encodeURIComponent((c.area || p.location) + ', Bangladesh')}"
+                 target="_blank" rel="noopener" title="Open ${esc(c.area || p.location)} in Google Maps">
+                ${I.pin}<span>${esc(c.area || p.location)}</span>
+              </a>
             </div>
           </div>
           ${pill({label:'Read the papers', onClick:'go:research', variant:'outline', arrow:'right'})}
@@ -1048,7 +1061,7 @@ function render(d){
         ${col('Contact', [
           ['Email', `mailto:${c.email}`],
           ['Phone', `tel:${c.phoneTel}`],
-          [c.area || p.location, '']
+          [c.area || p.location, `https://www.google.com/maps/search/${encodeURIComponent((c.area || p.location) + ', Bangladesh')}`]
         ])}
       </div>
 
